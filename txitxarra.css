@@ -2,14 +2,14 @@
  *  txitxarra.css — capa de estilos sobre la plantilla estructura_02 / tema_4
  *  Carga:  <link rel="stylesheet" href=".../txitxarra.css?v=1">
  *  No desactiva ninguna hoja de Inmoweb. Gana por especificidad (html body).
- *  v1.0 — agosto 2026
+ *  v1.1.0 — enero 2027
  * ========================================================================== */
 
 /* ---------------------------------------------------------------- TOKENS */
 :root{
   --txx-navy:#164B7F;        /* marca. 8,95:1 sobre blanco                  */
   --txx-navy-deep:#0F3557;   /* hover: oscurece, no cambia de tono. 12,6:1  */
-  --txx-navy-ink:#0B2740;    /* footer. 15,2:1                              */
+  --txx-navy-ink:#164B7F;    /* el mismo azul del logo, en toda la web     */
   --txx-minio:#A8431C;       /* acento. 6,03:1 en AMBAS direcciones         */
   --txx-minio-deep:#8A3616;
 
@@ -23,11 +23,11 @@
   --txx-display:Bitter,Georgia,serif;
 
   --txx-r:4px;
-  --txx-shadow:0 1px 2px rgba(11,39,64,.06),0 4px 16px rgba(11,39,64,.08);
-  --txx-shadow-hi:0 2px 4px rgba(11,39,64,.08),0 12px 32px rgba(11,39,64,.14);
+  --txx-shadow:0 1px 2px rgba(22,75,127,.06),0 4px 16px rgba(22,75,127,.08);
+  --txx-shadow-hi:0 2px 4px rgba(22,75,127,.08),0 12px 32px rgba(22,75,127,.14);
   --txx-ease:cubic-bezier(.2,.6,.3,1);
 
-  --txx-topbar:104px;        /* alto de la barra de contacto — ver bloque 17 */
+  --txx-topbar:95px;         /* alto de la barra de contacto — ver bloque 17 */
   --txx-navbar:60px;         /* alto de la barra de menú — ver bloque 5      */
 }
 
@@ -240,7 +240,7 @@ html body #navegacion.fixed{
   top:0 !important; left:0; right:0;
   width:100% !important;
   z-index:9000;
-  box-shadow:0 2px 12px rgba(11,39,64,.28);
+  box-shadow:0 2px 12px rgba(22,75,127,.28);
 }
 html body header:has(#navegacion.fixed){ padding-bottom:var(--txx-navbar); }
 
@@ -280,7 +280,7 @@ html body#home header #slider #slideshow img{
 }
 html body #slider:after{                /* velo para que el logo lea sobre foto */
   content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg,rgba(11,39,64,.42) 0%,rgba(11,39,64,.12) 45%,rgba(11,39,64,.5) 100%);
+  background:linear-gradient(180deg,rgba(22,75,127,.42) 0%,rgba(22,75,127,.12) 45%,rgba(22,75,127,.5) 100%);
   pointer-events:none; z-index:1;
 }
 html body #slider #slideshow .nivo-caption{
@@ -294,7 +294,7 @@ html body #slider #slideshow .nivo-caption h3{
   font-size:clamp(2rem,4.6vw,3.4rem) !important;
   font-weight:700; line-height:1.08;
   text-transform:none !important;
-  text-shadow:0 2px 24px rgba(11,39,64,.5);
+  text-shadow:0 2px 24px rgba(22,75,127,.5);
 }
 html body #slider #slideshow .nivo-caption p{
   font-family:var(--txx-sans) !important;
@@ -382,7 +382,6 @@ html body #buscador > div ul.tabs li a{
 html body #buscador form div.line label{
   font-size:13px; font-weight:700;
   color:var(--txx-muted) !important;
-  text-transform:uppercase; letter-spacing:.06em;
   margin-bottom:6px; display:block;
 }
 html body #buscador .globalSelector{
@@ -470,7 +469,7 @@ html body .alquiler .etiqueta{
   letter-spacing:.09em !important;
   line-height:1.4 !important;
   text-align:left !important;
-  box-shadow:0 2px 8px rgba(11,39,64,.35) !important;
+  box-shadow:0 2px 8px rgba(22,75,127,.35) !important;
 }
 html body .venta figure div.mask div.referencia span.numeroRef,
 html body .alquiler figure div.mask div.referencia span.numeroRef{
@@ -525,7 +524,6 @@ html body .venta .descripcionCaracteristicas h4,
 html body .alquiler .descripcionCaracteristicas h4{
   font-family:var(--txx-sans) !important;
   font-size:14px !important; font-weight:700;
-  text-transform:uppercase; letter-spacing:.05em;
   color:var(--txx-muted) !important;
   margin:0 0 8px !important;
 }
@@ -676,7 +674,6 @@ html body aside #mailingList form .line.email input{
 }
 html body aside #mailingList .txx-label{
   display:block; font-size:13px; font-weight:700;
-  text-transform:uppercase; letter-spacing:.06em;
   color:var(--txx-muted); margin-bottom:6px;
 }
 html body aside #mailingList form .line.checkbox p{ font-size:13.5px; line-height:1.45; }
@@ -699,7 +696,7 @@ html body #whatsapp_chat{
   background-color:transparent !important;
   background-size:56px !important;
   border-radius:50% !important;
-  box-shadow:0 4px 16px rgba(11,39,64,.3);
+  box-shadow:0 4px 16px rgba(22,75,127,.3);
 }
 html body #whatsapp_chat a{
   display:flex !important; align-items:center; justify-content:center;
@@ -789,7 +786,7 @@ html body .txx-vacio{ display:none !important; }
     top:var(--txx-topbar) !important;
     left:0; right:0;
     width:100% !important;
-    background:rgba(11,39,64,.62) !important;
+    background:var(--txx-navy) !important;
     -webkit-backdrop-filter:blur(8px);
     backdrop-filter:blur(8px);
     border-bottom:1px solid rgba(255,255,255,.14);
@@ -808,7 +805,7 @@ html body .txx-vacio{ display:none !important; }
   html body#home #slider,
   html body#home #slider .nivoSlider,
   html body#home header #slider #slideshow img{
-    height:min(66vh,620px) !important;
+    height:clamp(470px,66vh,620px) !important;   /* mínimo: el buscador no tapa el titular */
   }
 
   /* y el buscador se solapa con el borde inferior de la foto */
@@ -870,3 +867,442 @@ html body #content form label{
   html body .venta:hover,
   html body .alquiler:hover{ transform:none; }
 }
+
+/* ================================================ v1.1.0 — ALTO DE TARJETA
+   Inmoweb fija el alto de la tarjeta en resultados. Con display:flex eso
+   aplastaba el h3 (barrio) y cortaba el botón "más". */
+html body .venta,
+html body .alquiler{ height:auto !important; }
+html body .venta > *,
+html body .alquiler > *{ flex-shrink:0; }
+html body .venta h3,
+html body .alquiler h3{ height:auto !important; overflow:visible !important; }
+
+/* El barrio largo se parte en dos líneas en vez de cortarse */
+html body .venta h3,
+html body .alquiler h3{ white-space:normal !important; text-overflow:clip !important; }
+
+/* ============================================ v1.1.0 — CABECERA
+   Escritorio: Inmoweb baja el idioma 12px; en fila flex eso lo descuadra. */
+@media (min-width:768px){
+  html body #navegacion nav > ul#idiomas{ top:0 !important; }
+}
+/* Móvil: el width:auto + margin:auto del bloque 5 encogía el <nav> al centro y
+   el botón del menú quedaba tapado por el idioma. Barra única: menú, logo, idioma. */
+@media (max-width:767px){
+  html body #navegacion nav,
+  html body #navegacion #navHeader{ width:100% !important; max-width:none; margin:0 !important; }
+  html body #navegacion ul#idiomas{ background:transparent !important; margin:8px 5px 0 0 !important; }
+  html body #navegacion #navHeader #navToggle button,
+  html body #navegacion #navHeader #searchToggle button{ margin-top:4px !important; background:transparent !important; }
+  html body header{ height:66px !important; min-height:0 !important; }
+  html body #logo{ position:absolute !important; top:0 !important; left:105px !important; right:72px !important;
+    width:auto !important; height:66px !important; display:flex !important; align-items:center; justify-content:center; z-index:10000 !important; pointer-events:none; }
+  html body #logo a{ pointer-events:auto; }
+  html body #logo a img{ margin:0 !important; max-width:200px !important; max-height:44px !important; display:block; }
+}
+
+/* ============================================ v1.1.0 — FILTRO "de / a"
+   Inmoweb coloca "a" a 48px para campos de 36+12. Con 44px se descuadra. */
+@media (min-width:768px){
+  html body#results #content form .line > div > input[name$="_min"],
+  html body#results #content form .line > div > input[name$="_max"]{ height:36px !important; min-height:36px !important; }
+}
+
+/* ============================================ v1.1.0 — CAPTACIÓN
+   Los datos opcionales se pliegan. Nada obligatorio se oculta. */
+html body #frmCaptacion .txx-oculto{ display:none !important; }
+html body #frmCaptacion .txx-mas{
+  display:block; clear:both; width:100%; min-height:48px; margin:14px 0;
+  background:var(--txx-white); color:var(--txx-navy);
+  border:1px solid var(--txx-navy); border-radius:var(--txx-r);
+  font:700 16px var(--txx-sans); cursor:pointer;
+}
+
+/* Textos pegados desde Word con Arial 14px: usan la letra de la web */
+html body #mainText .welcome span{ font-family:inherit !important; font-size:inherit !important; }
+html body #mainText .welcome p{ font-size:17px; line-height:1.6; color:var(--txx-ink); }
+
+/* Portada en móvil: Inmoweb esconde la foto; la recuperamos bajo la barra */
+@media (max-width:767px){
+  html body#home header{ height:auto !important; padding-top:66px; }
+  html body#home #slider{ display:block !important; position:relative; height:300px !important; overflow:hidden; }
+  html body#home #slider #slideshow,
+  html body#home #slider .nivoSlider{ display:block !important; height:300px !important; width:100% !important; position:relative; }
+  html body#home header #slider #slideshow img{ height:300px !important; }
+}
+/* Una sola pestaña de buscador, con el rótulo blanco sobre blanco: fuera */
+html body #buscador ul.tabs{ display:none !important; }
+
+/* ============================================ v1.1.0 — AJUSTES FINALES */
+/* La barra de contacto medía 112px e Inmoweb coloca el menú a 95 */
+@media (min-width:768px){
+  html body header .datosContacto{ height:95px !important; box-sizing:border-box; overflow:hidden; }
+}
+html body #navegacion ul#idiomas > li > a{ color:var(--txx-white) !important; opacity:1; }
+/* El velo del hero tapaba también el texto: pasa a ir por debajo */
+html body #slider:after{ display:none !important; }
+html body #slider #slideshow:after{
+  content:""; position:absolute; inset:0; z-index:6; pointer-events:none;
+  background:linear-gradient(90deg,rgba(22,75,127,.78) 0%,rgba(22,75,127,.45) 55%,rgba(22,75,127,.15) 100%);
+}
+html body #slider #slideshow .nivo-caption{
+  z-index:8 !important; opacity:1 !important;
+  left:max(30px,calc(50% - 550px)) !important; right:auto !important; top:185px !important; bottom:auto !important;
+  margin:0 !important; transform:none !important; text-align:left !important;
+  width:min(760px,86vw) !important; max-width:none !important;
+}
+html body #slider #slideshow .nivo-caption h3{ text-align:left !important; margin:0 0 10px !important; padding:0 !important; }
+html body #slider #slideshow .nivo-caption p{
+  text-transform:none !important; text-align:left !important; line-height:1.45 !important;
+  margin:0 !important; padding:0 !important; max-width:46ch; font-size:18px !important;
+}
+@media (max-width:767px){
+  html body #slider #slideshow .nivo-caption{ left:20px !important; top:60px !important; }
+  html body#results article.paginacion ul li a,
+  html body#results article.paginacion ul li span{ min-width:38px; }
+}
+/* Línea del selector de precio: era blanca sobre blanco */
+html body #buscador .ui-slider{ background:var(--txx-line) !important; }
+/* Formularios: rótulos con la letra de la web y comentarios a todo el ancho */
+html body #content form legend{ font-family:var(--txx-display) !important; }
+html body #frmCaptacion .line:has(textarea){ width:100% !important; clear:both; }
+/* Azul antiguo que quedaba en pestañas y vistas */
+html body #ficha #liFoto.activo a,html body #ficha #liMapa.activo a,
+html body #ficha ul.tabs li.activo a,
+html body .headerResults a.activo{ background-color:var(--txx-navy) !important; border-color:var(--txx-navy) !important; }
+html body #frmCaptacion legend i,html body #frmCaptacion legend:before{ color:var(--txx-navy) !important; }
+html body #buscador .busquedaGeneral{ border-top:none !important; }
+html body #content #ficha li#liFoto.activo a,
+html body #content #ficha li#liMapa.activo a,
+html body #content #ficha li.activo[id^="li"] > a{ background:var(--txx-navy) !important; border-color:var(--txx-navy) !important; }
+@media (max-width:767px){ html body#home #logo a img{ max-width:200px !important; } }
+
+/* Contacto: el rótulo flotante caía sobre el borde del campo */
+html body #content form .js-float-label-wrapper{ display:block; }
+html body #content form .js-float-label-wrapper label{
+  position:static !important; display:block; transform:none !important;
+  font-size:14px !important; font-weight:700; line-height:1.4 !important;
+  margin:0 0 4px !important; padding:0 !important; opacity:1 !important; color:var(--txx-ink) !important;
+}
+@media (max-width:767px){ html body:not(#home) #content{ padding-top:14px !important; } }
+@media (max-width:767px){ html body#contact #content{ padding-top:46px !important; } }
+/* Ficha: pestaña activa y pastilla "Exclusiva" con los colores nuevos */
+html body #content #detalle #ficha .groupTabs ul.tabs li#liFoto.activo a,
+html body #content #detalle #ficha .groupTabs ul.tabs li#liMapa.activo a{ background:var(--txx-navy) !important; border-color:var(--txx-navy) !important; }
+html body #content #detalle #ficha .groupTabs .etiqueta{ background:var(--txx-minio) !important; border:none !important; border-radius:2px !important; }
+
+/* ============================================ 19. PORTADA: LA OFICINA
+   Usa las clases que ya pone Inmoweb (two-column-photo, column-child) y
+   etiquetas normales: foto a un lado y, al otro, título, texto, datos y botones.
+   El contenido está en seccion-oficina.html y se pega en el panel. */
+html body#home article#mainText{ background:none !important; padding:56px 0 20px !important; display:block !important; }
+html body#home article#mainText > div{
+  display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto 1fr; width:auto !important; max-width:1220px; margin:0 auto !important; padding:0 !important;
+  background:var(--txx-navy-ink); border-radius:var(--txx-r); overflow:hidden;
+}
+html body#home #mainText .welcome,
+html body#home #mainText .two-column-photo{ display:contents !important; }
+html body#home #mainText .column-child{ width:auto !important; float:none !important; margin:0 !important; padding:0 !important; }
+html body#home #mainText .column-child:first-child{ grid-column:1; grid-row:1 / 3; min-height:440px; position:relative; }
+html body#home #mainText .column-child:first-child h3{ position:absolute; inset:0; margin:0 !important; padding:0 !important; }
+html body#home #mainText .column-child:first-child img{
+  width:100% !important; height:100% !important; max-width:none !important; object-fit:cover; object-position:30% center; display:block; margin:0 !important;
+}
+html body#home article#mainText h2{
+  grid-column:2; grid-row:1; margin:0 !important; padding:52px 48px 0 !important; border:0 !important;
+  color:var(--txx-white) !important; font-size:clamp(1.8rem,3vw,2.5rem) !important; line-height:1.12 !important; text-align:left !important; text-wrap:balance;
+}
+html body#home article#mainText h2:before,
+html body#home article#mainText h2:after{ display:none !important; }
+html body#home #mainText .column-child:last-child{ grid-column:2; grid-row:2; padding:16px 48px 48px !important; }
+html body#home #mainText .column-child:last-child p{ color:rgba(255,255,255,.88) !important; font-size:18px; line-height:1.55; margin:0 !important; }
+html body#home #mainText .column-child:last-child ul{ list-style:none; margin:26px 0 28px !important; padding:0 !important; }
+html body#home #mainText .column-child:last-child li{
+  display:flex; gap:16px; align-items:center; min-height:48px; margin:0 !important; padding:4px 0 !important;
+  border-top:1px solid rgba(255,255,255,.2); color:var(--txx-white) !important; font-size:17px; background:none !important;
+}
+html body#home #mainText .column-child:last-child li strong{ flex:0 0 92px; color:rgba(255,255,255,.72) !important; font-weight:400; font-size:15px; }
+html body#home #mainText .column-child:last-child li a{ color:var(--txx-white) !important; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+html body#home #mainText .column-child:last-child ul + p{ display:flex; flex-wrap:wrap; gap:12px; }
+html body#home #mainText .column-child:last-child p a{
+  display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border-radius:var(--txx-r); text-decoration:none;
+  font-size:16px; font-weight:700; background:var(--txx-white); color:var(--txx-navy-ink) !important; border:1px solid var(--txx-white);
+}
+html body#home #mainText .column-child:last-child p a + a{ background:transparent; color:var(--txx-white) !important; }
+html body#home #mainText .column-child:last-child p a:hover{ background:var(--txx-navy); color:var(--txx-white) !important; }
+@media (max-width:767px){
+  html body#home article#mainText{ padding:36px 0 8px !important; }
+  html body#home article#mainText > div{ grid-template-columns:minmax(0,1fr); grid-template-rows:auto; }
+  html body#home #mainText .column-child:first-child{ grid-column:1; grid-row:1; min-height:230px; }
+  html body#home article#mainText h2{ grid-column:1; grid-row:2; padding:28px 20px 0 !important; }
+  html body#home #mainText .column-child:last-child{ grid-column:1; grid-row:3; padding:12px 20px 28px !important; }
+  html body#home #mainText .column-child:last-child p a{ flex:1 1 auto; justify-content:center; }
+}
+
+/* ============================================ 20. SIN MAYÚSCULAS TOTALES
+   Inmoweb pone en mayúsculas rótulos, botones y etiquetas. Se respeta el texto
+   tal como está escrito. Solo se salva el código de idioma (ES). */
+html body *:not(.iniciales),
+html body *:not(.iniciales):before,
+html body *:not(.iniciales):after,
+html body input::placeholder{ text-transform:none !important; }
+html body #buscador label,
+html body #buscador .priceDesc,
+html body .venta h4, html body .alquiler h4{ letter-spacing:normal !important; }
+/* Palabras sueltas que Inmoweb escribe en minúscula: "más", "exclusiva" */
+html body .acciones a.masInfoPropiedad,
+html body .venta span.etiqueta, html body .alquiler span.etiqueta,
+html body #ficha .groupTabs .etiqueta, html body #ficha .groupTabs .etiqueta *{ text-transform:capitalize !important; }
+
+/* La lista de correo no se usa: fuera de todas las páginas */
+html body aside:has(#mailingList), html body #mailingList{ display:none !important; }
+
+/* La animación de entrada de Inmoweb ensanchaba la página un instante */
+html body #ficha .header .caracteristicasPrincipales{ animation:none !important; }
+
+/* Inmoweb fija alturas de foto distintas según el ancho de pantalla: dejaban
+   un hueco blanco o cortaban la foto. Manda la proporción 585 × 335. */
+html body .venta figure,
+html body .alquiler figure{ height:auto !important; min-height:0 !important; max-height:none !important; }
+html body .venta figure img,
+html body .alquiler figure img{ height:auto !important; min-height:0 !important; max-height:none !important; }
+
+/* ============================================ 21. UN SOLO AZUL
+   #164B7F es el fondo del propio logo: así la cabecera, el menú, la oficina y
+   el pie son del mismo color y el recuadro del logo desaparece. */
+html body #navegacion{ background:var(--txx-navy) !important; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:none !important; }
+html body #navegacion ul li a:hover,
+html body #navegacion ul li.activo a,
+html body #navegacion ul li:hover > a{ background:rgba(255,255,255,.14) !important; }
+html body .dropDownMenu ul, html body #idiomas ul{ background:var(--txx-navy) !important; }
+html body header .datosContacto{ box-shadow:none !important; }
+@media (min-width:768px){ html body #navegacion{ border-top:1px solid rgba(255,255,255,.22) !important; } }
+html body footer #creditos{ border-top-color:rgba(255,255,255,.28); }
+html body .acciones a.masInfoPropiedad{ text-transform:none !important; }
+/* Ficha: resumen de la columna derecha en filas compactas, sin pisar el formulario */
+@media (min-width:1024px){
+  html body #detalle #ficha .header .caracteristicasPrincipales{ padding:0 !important; height:auto !important; min-height:0 !important; }
+  html body #detalle #ficha .header .caracteristicasPrincipales ul{ display:block; height:auto !important; min-height:0 !important; margin:0 !important; background:var(--txx-white); }
+  html body #detalle #ficha .header .caracteristicasPrincipales ul li{
+    display:flex !important; justify-content:space-between; align-items:center;
+    width:auto !important; float:none !important; height:34px !important; min-height:0 !important; line-height:1.2 !important;
+    padding:0 16px !important; margin:0 !important; border:0 !important; border-bottom:1px solid var(--txx-line) !important;
+    font-size:15px; font-weight:700; color:var(--txx-ink) !important;
+  }
+  html body #detalle #ficha .header .caracteristicasPrincipales ul li strong{ font-family:var(--txx-sans); font-size:15px; font-weight:400; color:var(--txx-muted) !important; }
+}
+/* Formularios y datos de contacto visibles desde el principio, sin animación */
+html body #formMasInfo, html body #frmContact, html body .sucursal{ animation:none !important; opacity:1 !important; }
+
+/* ============================================ 22. REVISIÓN DE ACCESIBILIDAD Y TAMAÑOS */
+/* H1 de la portada: Inmoweb lo oculta; que lo lean Google y los lectores */
+html body#home header > h1{
+  display:block !important; position:absolute !important; width:1px !important; height:1px !important; margin:-1px !important; padding:0 !important;
+  overflow:hidden !important; clip-path:inset(50%); white-space:nowrap; border:0 !important;
+}
+/* Grises con contraste suficiente (4,5:1 o más) */
+html body #content .resultados, html body #content .resultados *,
+html body #buscador .priceDesc,
+html body #content p, html body #content address, html body #content address *, html body .sucursal, html body .sucursal *,
+html body #content .texto, html body #content label, html body #content .breadcrumbs, html body #content .breadcrumbs *{ color:var(--txx-muted) !important; }
+html body#home #mainText .column-child:last-child p{ color:#fff !important; }
+html body#home #mainText .column-child:last-child li strong{ color:#fff !important; }
+html body#home #mainText .column-child:last-child p a{ color:var(--txx-navy) !important; }
+html body#home #mainText .column-child:last-child p a + a{ color:#fff !important; }
+html body input::placeholder{ color:#66717c !important; opacity:1; }
+/* Las tarjetas aparecen sin fundido */
+html body #content, html body #content *{ animation-name:none !important; }
+/* Foco visible al ir con el teclado */
+html body .globalSelector:focus-visible, html body .globalSelector li:focus-visible{ outline:3px solid var(--txx-minio) !important; outline-offset:1px; }
+
+/* --- Móvil: hasta 767 --- */
+@media (max-width:767px){
+  /* dedo: 44px de alto en menús, desplegables y enlaces sueltos */
+  html body #navegacion #navHeader #navToggle button, html body #navegacion #navHeader #searchToggle button{ min-height:44px !important; min-width:44px !important; }
+  html body .globalSelector ul li{ min-height:44px; display:flex !important; align-items:center; }
+  html body .globalSelector ul li a{ flex:1; font-size:16px !important; line-height:1.3 !important; }
+  html body footer address a, html body footer #creditos a, html body footer a, html body .sucursal a{ display:inline-flex; align-items:center; min-height:44px; }
+  html body .venta h4.subTitulo a, html body .alquiler h4.subTitulo a{ display:inline-flex; align-items:center; min-height:32px; }
+  html body #content form input[type="checkbox"]{ width:24px !important; height:24px !important; min-width:24px; accent-color:var(--txx-navy); }
+  html body #content form label, html body #content form .legal, html body #content form .line a{ font-size:15px !important; line-height:1.45 !important; }
+  html body #content form button{ font-size:16px !important; min-height:48px !important; }
+  html body .numeroRef, html body span.etiqueta{ font-size:13px !important; }
+  /* titulares sin el hueco de 50px heredado */
+  html body #content .headerPage h1, html body #seccionInterna h2, html body .contacto h2{ margin:16px 0 16px !important; padding-left:0 !important; font-size:28px !important; }
+  html body #contacto{ padding-top:26px !important; }
+  html body #content #contacto h2{ margin:0 0 16px !important; padding-left:0 !important; font-size:28px !important; }
+  /* dirección del formulario: una columna en vez de cinco mini campos */
+  html body#captacion #content #frmCaptacion .line{ width:100% !important; float:none !important; margin-left:0 !important; margin-right:0 !important; }
+  html body#captacion #content #frmCaptacion .line label{ display:block; }
+  html body#captacion #content #frmCaptacion .line > div{ width:100% !important; float:none !important; }
+  html body#captacion #content #frmCaptacion .line > div > input:not([type="checkbox"]), html body#captacion #content #frmCaptacion .line > div > select{ width:100% !important; box-sizing:border-box; }
+  /* ficha: la tabla de Inmoweb se salía 20px por la derecha */
+  html body #detalle{ display:block !important; margin:0 !important; width:100% !important; }
+  html body #detalle #ficha, html body #detalle #ficha > *{ display:block !important; width:100% !important; box-sizing:border-box; float:none !important; }
+  /* barra de herramientas de la ficha: azul, y WhatsApp por encima */
+  html body .actionBar{ background:var(--txx-navy) !important; }
+  html body#property #whatsapp_chat, html body:has(.actionBar) #whatsapp_chat{ bottom:60px !important; }
+}
+/* móviles estrechos: el logo no tapa la lupa ni el idioma */
+@media (max-width:389px){
+  html body #logo{ left:104px !important; right:76px !important; }
+  html body #logo a img, html body#home #logo a img{ max-width:100% !important; }
+}
+
+/* --- Tableta: 768 a 1023 --- */
+@media (min-width:768px) and (max-width:1023px){
+  html body #navegacion nav{ display:flex !important; align-items:center; }
+  html body #navegacion #navLinks{ width:auto !important; flex:0 1 auto; display:flex !important; flex-wrap:nowrap; }
+  html body #navegacion nav a{ font-size:14px !important; padding-left:9px !important; padding-right:9px !important; white-space:nowrap; letter-spacing:0 !important; }
+  html body #navegacion li.dropDownMenu.title, html body #navegacion #idiomas{ margin-left:0; }
+  html body #navegacion #idiomas{ position:static !important; margin-left:auto !important; }
+  /* tarjetas en vertical, como en el resto de tamaños */
+  html body article.offers .row{ display:grid !important; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)) !important; gap:22px !important; }
+  html body .venta, html body .alquiler{ width:auto !important; margin:0 !important; }
+  html body#results .box_vertical.offers .venta > figure, html body#results .box_vertical.offers .alquiler > figure,
+  html body#results .box_vertical.offers .venta > h3, html body#results .box_vertical.offers .alquiler > h3,
+  html body#results .box_vertical.offers .venta > .contenido, html body#results .box_vertical.offers .alquiler > .contenido{ width:100% !important; float:none !important; margin:0 !important; box-sizing:border-box; }
+  html body .venta .contenido .precio, html body .alquiler .contenido .precio{ position:relative !important; top:auto !important; left:auto !important; right:auto !important; width:auto !important; }
+  html body #detalle #ficha .header .caracteristicasPrincipales,
+  html body #detalle #ficha .header .caracteristicasPrincipales ul,
+  html body #detalle #ficha .header .caracteristicasPrincipales ul li{ height:auto !important; min-height:0 !important; }
+  html body #detalle{ margin-right:0 !important; }
+  html body#results #content > article{ box-sizing:border-box; padding-left:16px !important; padding-right:16px !important; }
+  html body#results #content > article h1{ padding-left:0 !important; }
+  html body #detalle #ficha .header .caracteristicasPrincipales ul li{ font:700 21px/1.3 Bitter,Georgia,serif !important; color:var(--txx-navy) !important; }
+  html body #detalle #ficha .header .caracteristicasPrincipales ul li strong{ float:none !important; display:block; margin:0 0 2px; font:500 14px/1.3 Karla,Arial,sans-serif !important; color:var(--txx-muted) !important; }
+  html body #detalle #ficha .header .caracteristicasPrincipales ul li{ text-align:left !important; }
+  html body#results .headerResults, html body#results .headerPage, html body#results article.pag, html body#results #cuantos, html body#results .resultados{ padding-left:16px !important; padding-right:16px !important; box-sizing:border-box; }
+  html body footer address a{ overflow-wrap:normal; white-space:nowrap; font-size:14px !important; }
+  html body #buscador .globalSelector .value{ text-align:left !important; padding-left:10px; }
+}
+/* El crédito de Inmoweb iba a 8px */
+html body footer .inmoweb_logo, html body footer .inmoweb_logo a{ font-size:12px !important; }
+
+/* ============================================ 23. CABECERA Y PIE ALINEADOS */
+/* Logo, menú, contacto e idioma comparten los márgenes del contenido.
+   La imagen del logo trae unos 33px transparentes a la izquierda: se descuentan. */
+@media (min-width:768px){
+  html body #logo{ margin-top:6px !important; }
+  html body #logo a img, html body#home #logo a img{ margin-left:0 !important; }
+  html body .datosContacto{ padding-top:22px !important; }
+  html body .datosContacto address > ul{ padding-right:0 !important; }
+  html body .datosContacto li.email{ margin-right:0 !important; padding-right:0 !important; }
+  html body .datosContacto li.email a{ padding-right:0 !important; margin-right:0 !important; }
+  html body #navegacion nav{ margin-left:auto !important; margin-right:auto !important; box-sizing:border-box; }
+  html body #navegacion #idiomas{ margin-left:auto !important; margin-right:8px !important; right:auto !important; }
+}
+@media (min-width:1260px){
+  html body #logo{ left:50% !important; margin-left:-643px !important; }
+  html body #navegacion nav{ width:1256px !important; max-width:100% !important; }
+}
+@media (min-width:1024px) and (max-width:1259px){
+  html body #logo{ left:50% !important; margin-left:-525px !important; }
+  html body #navegacion nav{ width:1020px !important; max-width:100% !important; }
+}
+@media (min-width:768px) and (max-width:1023px){
+  html body #logo{ left:0 !important; margin-left:-17px !important; width:auto !important; }
+  html body #navegacion nav{ width:100% !important; padding:0 7px !important; }
+  html body #navegacion #idiomas{ margin-right:0 !important; }
+  html body .datosContacto address{ margin-right:16px !important; }
+}
+/* Pie: los tres datos y la línea legal, centrados */
+@media (min-width:768px){
+  html body footer #datosContactoFooter{
+    display:flex !important; justify-content:center; align-items:flex-start; gap:24px 88px;
+    width:auto !important; margin:0 auto !important; padding:10px 24px !important; box-sizing:border-box;
+  }
+  html body footer #datosContactoFooter > div{ float:none !important; width:auto !important; flex:0 0 auto; text-align:center; }
+  html body footer #datosContactoFooter a, html body footer #datosContactoFooter span{ font-size:15px !important; white-space:nowrap; }
+  html body footer #creditos{ display:flex !important; justify-content:center; align-items:center; gap:36px; box-sizing:border-box; }
+  html body footer #creditos::before, html body footer #creditos::after{ display:none !important; }
+}
+@media (min-width:768px) and (max-width:1023px){ html body footer #datosContactoFooter{ column-gap:56px; } }
+html body footer #creditos .left, html body footer #creditos .right{ float:none !important; width:auto !important; display:flex !important; align-items:center; justify-content:center; margin:0 !important; }
+html body footer #creditos .left p, html body footer #creditos .inmoweb_logo{ margin:0 !important; }
+@media (max-width:767px){ html body footer #creditos{ padding:8px 0 16px !important; } }
+/* El hueco de redes sociales vacío no descentra */
+html body footer .txx-vacio{ display:none !important; }
+@media (min-width:768px){
+  html body footer #datosContactoFooter::before, html body footer #datosContactoFooter::after{ display:none !important; }
+  html body footer #datosContactoFooter{ column-gap:56px; }
+  html body footer #datosContactoFooter > div{ flex:0 0 200px; }
+}
+@media (min-width:768px) and (max-width:1023px){ html body footer #datosContactoFooter{ column-gap:24px; } html body .datosContacto address{ margin-right:10px !important; } }
+@media (min-width:1024px){ html body .datosContacto address > ul{ margin-right:-22px !important; } }
+html body footer #creditos .left{ gap:10px; }
+html body footer #creditos .left p, html body footer #creditos .left a{ padding:0 !important; line-height:24px !important; }
+html body footer #creditos .left a{ margin:0 !important; }
+@media (max-width:767px){
+  html body footer #creditos .left{ min-height:44px; }
+  html body footer #creditos .left p{ float:none !important; }
+  html body footer .inmoweb_logo a{ min-height:28px !important; }
+}
+@media (min-width:768px){ html body #container footer div#datosContactoFooter.row{ margin:0 auto !important; width:100% !important; left:0 !important; } }
+@media (min-width:768px) and (max-width:1023px){ html body .datosContacto address > ul{ margin-right:-6px !important; } }
+@media (max-width:767px){ html body footer div#creditos .left a{ line-height:44px !important; } }
+/* Portada: titular y buscador en los mismos márgenes que el logo */
+@media (min-width:1260px){
+  html body #buscador > div{ max-width:1220px !important; }
+  html body #slideshow #lema.nivo-caption, html body#home #slideshow .nivo-caption{ left:calc(50% - 610px) !important; }
+}
+@media (min-width:1024px) and (max-width:1259px){
+  html body #buscador > div{ max-width:984px !important; }
+  html body #slideshow #lema.nivo-caption, html body#home #slideshow .nivo-caption{ left:calc(50% - 492px) !important; }
+}
+@media (min-width:768px) and (max-width:1023px){
+  html body #buscador{ padding-left:16px !important; padding-right:16px !important; }
+  html body #slideshow #lema.nivo-caption, html body#home #slideshow .nivo-caption{ left:16px !important; }
+  html body#home #content article{ padding-left:16px !important; padding-right:16px !important; box-sizing:border-box; }
+}
+
+/* ============================================ 24. FOTO DEL PUERTO Y FORMULARIO CORTO */
+html body#home header #slider #slideshow img{ object-position:68% 26% !important; }
+@media (min-width:768px){ /* la foto empieza debajo del menú: se ven Serantes y las casas */
+  html body#home header #slider #slideshow img{ top:156px !important; margin-top:0 !important; height:calc(100% - 156px) !important; min-height:340px; object-position:50% 22% !important; }
+}
+html body#home #mainText .column-child:last-child p small, html body#home #mainText .column-child:last-child p small a{
+  display:inline !important; font-size:13px !important; font-weight:400 !important; color:rgba(255,255,255,.88) !important; background:none !important; border:0 !important; padding:0 !important; margin:0 !important; min-height:0 !important; text-decoration:underline;
+}
+html body#home #mainText .column-child:last-child p small{ text-decoration:none; }
+html body.txx-vender #contacto .mapa, html body.txx-vender #contacto .sinmapa, html body.txx-vender #contacto .sucursal{ display:none !important; }
+html body.txx-vender #contacto .texto{ font-size:18px !important; max-width:620px; margin:0 auto 20px !important; }
+html body.txx-vender #contacto h2{ max-width:620px; margin-left:auto !important; margin-right:auto !important; }
+html body.txx-vender #frmContact{ float:none !important; width:100% !important; max-width:620px !important; margin:0 auto !important; }
+html body.txx-vender #frmContact .line > label i{ display:none !important; }
+html body.txx-vender #frmContact .line:not(.checkbox) > label{ display:block !important; float:none !important; width:auto !important; margin:0 0 4px !important; font-size:16px !important; }
+html body.txx-vender #frmContact .line:not(.checkbox):not(.captcha) > div{ float:none !important; width:100% !important; margin:0 !important; padding:0 !important; }
+html body.txx-vender #frmContact .line:not(.checkbox) input, html body.txx-vender #frmContact .line textarea{ width:100% !important; box-sizing:border-box; font-size:16px !important; }
+html body .txx-que{ border:0; padding:0; margin:0 0 18px; display:flex; flex-wrap:wrap; gap:10px; }
+html body .txx-que > span{ flex:0 0 100%; font-size:16px; font-weight:700; margin:0 0 -4px; color:var(--txx-muted); }
+html body #content form .txx-que label{ flex:1 1 130px; display:flex !important; align-items:center; gap:10px; min-height:48px; padding:0 16px; border:1px solid var(--txx-navy); border-radius:4px; font-size:17px !important; font-weight:700; color:var(--txx-navy) !important; cursor:pointer; box-sizing:border-box; }
+html body #content form .txx-que label:has(input:checked){ background:var(--txx-navy); color:#fff !important; }
+html body #content form .txx-que input{ appearance:auto !important; -webkit-appearance:auto !important; width:20px !important; height:20px !important; margin:0 !important; accent-color:#fff; }
+html body #content form .txx-que input::before{ display:none !important; }
+html body #content form .txx-que label:focus-within{ outline:3px solid var(--txx-minio); outline-offset:2px; }
+html body.txx-vender #frmContact button[name="btnContacto"]{ width:100% !important; float:none !important; min-height:50px !important; font-size:17px !important; }
+html body.txx-vender #contacto #frmContact label{ position:static !important; transform:none !important; top:auto !important; left:auto !important; margin-left:0 !important; opacity:1 !important; }
+html body.txx-vender #contacto #frmContact .txx-que label{ width:auto !important; margin:0 !important; }
+html body.txx-vender #contacto #frmContact .line:not(.checkbox) input, html body.txx-vender #contacto #frmContact .line textarea{ margin:0 0 16px !important; width:100% !important; }
+html body.txx-vender #contacto #frmContact .line textarea{ min-height:96px; height:96px; }
+html body.txx-vender #contacto #frmContact .line{ float:none !important; margin:0 0 4px !important; width:100% !important; }
+html body.txx-vender #contacto #frmContact .line.checkbox{ margin-bottom:14px !important; }
+html body.txx-vender #contacto #frmContact .line.checkbox p, html body.txx-vender #contacto #frmContact .line.checkbox a{ font-size:15px !important; }
+html body.txx-vender #contacto .datosContacto{ float:none !important; width:100% !important; }
+html body.txx-vender #contacto .datosContacto #frmContact div.line button.btn, html body.txx-vender #contacto #frmContact div.line button.btn{ width:100% !important; height:50px !important; line-height:50px !important; float:none !important; }
+@media (min-width:768px){ html body.txx-vender #contacto h2{ padding-left:0 !important; } html body.txx-vender #contacto .datosContacto{ display:block !important; width:620px !important; margin:0 auto !important; } }
+html body.txx-vender #contacto #frmContact .line::before, html body.txx-vender #contacto #frmContact .line > div::before, html body.txx-vender #contacto #frmContact .line > label::before, html body.txx-vender #contacto #frmContact .line:not(.captcha) i{ display:none !important; }
+html body.txx-vender #contacto #frmContact .txx-que label{ position:relative !important; justify-content:center; transition:none !important; }
+html body.txx-vender #contacto #frmContact .txx-que input{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; opacity:0 !important; margin:0 !important; cursor:pointer; }
+html body.txx-vender #contacto .texto{ float:none !important; height:auto !important; position:static !important; clear:both; }
+html body.txx-vender #contacto .datosContacto{ margin-top:0 !important; position:static !important; clear:both; top:auto !important; }
+html body.txx-vender #contacto .datosContacto form, html body.txx-vender #contacto .datosContacto fieldset{ padding-left:0 !important; padding-right:0 !important; margin-left:0 !important; margin-right:0 !important; width:100% !important; }
+html body.txx-vender #contacto .sucursales{ display:none !important; }
+html body.txx-vender #contacto .datosContacto form{ float:none !important; max-width:none !important; }
+html body.txx-vender #contacto .datosContacto{ padding:0 !important; }
+html body.txx-vender #contacto .datosContacto > form, html body.txx-vender #contacto #frmContact fieldset{ max-width:none !important; }
+html body #seccionInterna .texto a.txx-atajo{ display:inline-flex !important; align-items:center; min-height:50px; margin:14px 0; padding:0 24px !important; border-radius:4px; background:var(--txx-navy) !important; color:#fff !important; font-weight:700; text-decoration:none !important; }
+html body #seccionInterna .texto a.txx-atajo:hover{ background:var(--txx-navy-deep) !important; }
+@media (min-width:768px){ html body #seccionInterna > h2{ padding-left:0 !important; } }

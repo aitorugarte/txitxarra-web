@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.0 — agosto 2026
+ *  v1.1.0 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -228,10 +228,216 @@
      ------------------------------------------------------------------ */
   function canonical() {
     if (document.querySelector('link[rel="canonical"]')) return;
+    // Con parámetros (?id_tipo_operacion=1) la URL recortada sería otra página:
+    // venta y alquiler acabarían apuntando a la misma canónica.
+    if (location.search) return;
     var l = document.createElement('link');
     l.rel = 'canonical';
     l.href = location.origin + location.pathname;
     document.head.appendChild(l);
+  }
+
+  /* ------------------------------------------------------------------
+     5b. CAPTACIÓN: plegar los datos opcionales
+     Solo se pliega lo que Inmoweb NO marca con .vrequerido. Los campos
+     siguen en el formulario y se envían igual si se rellenan.
+     ------------------------------------------------------------------ */
+  function captacion() {
+    var fs = document.querySelector('#frmCaptacion fieldset.detalleInmueble');
+    if (!fs) return;
+    var op = [].filter.call(fs.querySelectorAll('.line'), function (l) {
+      return !l.querySelector('.vrequerido') && !l.querySelector('textarea,input[type="file"]');
+    });
+    if (!op.length) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'txx-mas';
+    var pinta = function (abierto) {
+      op.forEach(function (l) { l.classList.toggle('txx-oculto', !abierto); });
+      b.setAttribute('aria-expanded', String(abierto));
+      b.textContent = abierto ? 'Ocultar los datos opcionales' : 'Añadir más datos del piso (opcional)';
+    };
+    op[0].parentNode.insertBefore(b, op[0]);
+    pinta(false);
+    b.addEventListener('click', function () { pinta(b.getAttribute('aria-expanded') !== 'true'); });
+  }
+
+  /* ------------------------------------------------------------------
+     5c. ENLACES DE LAS TARJETAS
+     "más" repetido en cada tarjeta no dice nada ni a Google ni a un lector
+     de pantalla. Pasa a "Ver el piso", "Ver el local"…
+     ------------------------------------------------------------------ */
+  function enlaces() {
+    document.querySelectorAll('a.masInfoPropiedad').forEach(function (a) {
+      var card = a.closest('.venta, .alquiler');
+      var tipo = card && card.querySelector('.descripcionCaracteristicas h4 a');
+      var t = tipo ? tipo.textContent.trim() : '';
+      var que = /^Piso/i.test(t) ? 'el piso' : /^Local/i.test(t) ? 'el local' : /^Garaje/i.test(t) ? 'el garaje' : /^Trastero/i.test(t) ? 'el trastero' : '';
+      if (!que || !/^\s*m[áa]s\s*$/i.test(a.textContent)) return;
+      var i = a.querySelector('i');
+      a.textContent = '';
+      if (i) a.appendChild(i);
+      a.appendChild(document.createTextNode(' Ver ' + que));
+      var zona = card.querySelector('h3');
+      a.setAttribute('aria-label', 'Ver ' + que + (zona ? ', ' + zona.textContent.trim() : ''));
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     5d. NOMBRES ACCESIBLES Y TECLADO
+     Inmoweb pinta los rótulos pero no los une a su campo, y sus
+     desplegables solo responden al ratón.
+     ------------------------------------------------------------------ */
+  var nId = 0;
+  function limpio(t) { return (t || '').replace(/\s+/g, ' ').replace(/[:*\s]+$/, '').trim(); }
+  function nombres() {
+    document.querySelectorAll('form .line').forEach(function (l) {
+      var lab = l.querySelector('label');
+      var campos = [].filter.call(l.querySelectorAll('input,select,textarea'), function (c) {
+        return c.type !== 'hidden' && !c.getAttribute('aria-label') && !(c.id && document.querySelector('label[for="' + c.id + '"]'));
+      });
+      var rot = lab ? limpio(lab.textContent) : '';
+      campos.forEach(function (c) {
+        if (c.type === 'checkbox' || c.type === 'radio') {
+          var caja = c.closest('span') || c.parentNode;
+          var t = limpio(caja.textContent) || limpio(l.textContent);
+          c.setAttribute('aria-label', rot && rot !== t && t.indexOf(rot) < 0 ? rot + ': ' + t : t || rot);
+        } else if (campos.length === 1 && lab && !lab.contains(c)) {
+          if (!c.id) c.id = 'txx-c' + (++nId);
+          lab.setAttribute('for', c.id);
+        } else {
+          var ex = /_min$/.test(c.name) ? ' desde' : /_max$/.test(c.name) ? ' hasta' : '';
+          c.setAttribute('aria-label', (rot || limpio(c.getAttribute('placeholder')) || c.name) + ex);
+        }
+      });
+    });
+    var suelto = { global_ref: 'Número de referencia', direccion_via_tipo: 'Tipo de vía', planta: 'Planta', divisa: 'Moneda' };
+    Object.keys(suelto).forEach(function (k) {
+      document.querySelectorAll('#' + k + ',[name="' + k + '"]').forEach(function (c) { c.setAttribute('aria-label', suelto[k]); });
+    });
+    // Cada vista del listado lleva su nombre oculto dentro de un <p>
+    document.querySelectorAll('.headerResults a').forEach(function (a) {
+      var p = a.querySelector('p');
+      if (p && !a.getAttribute('aria-label')) a.setAttribute('aria-label', 'Ver como ' + limpio(p.textContent).toLowerCase());
+    });
+    document.querySelectorAll('input[autocomplete="nknoff"]').forEach(function (i) { i.setAttribute('autocomplete', 'off'); });
+    var w = document.getElementById('whatsapp_chat');
+    if (w) { w.setAttribute('role', 'complementary'); w.setAttribute('aria-label', 'WhatsApp'); }
+
+    // Piezas que los plugins de Inmoweb crean sin nombre
+    document.querySelectorAll('.swiper-button-prev, .swiper-button-next').forEach(function (b) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); });
+    document.querySelectorAll('.fotorama__fullscreen-icon').forEach(function (b) { b.setAttribute('aria-label', 'Ver a pantalla completa'); });
+    document.querySelectorAll('.fotorama__nav__frame').forEach(function (b, i) { b.setAttribute('aria-label', 'Ver foto ' + (i + 1)); });
+    document.querySelectorAll('.fotorama__arr').forEach(function (b) { b.setAttribute('aria-label', b.classList.contains('fotorama__arr--prev') ? 'Foto anterior' : 'Foto siguiente'); });
+    var h = document.querySelector('#ficha h1'), titulo = h ? limpio(h.textContent) : 'Inmobiliaria Txitxarra, Santurtzi';
+    document.querySelectorAll('.nivo-main-image:not([alt]), .fotorama img:not([alt]), #ficha img:not([alt])').forEach(function (i) { i.setAttribute('alt', titulo); });
+    document.querySelectorAll('.globalSelector input[type="text"]:not([aria-label])').forEach(function (i) { i.setAttribute('aria-label', 'Escribe para filtrar la lista'); });
+
+    // Jerarquía de títulos: un nivel 1 por página y sin saltos
+    if (!document.querySelector('h1')) {
+      var t = document.querySelector('#content h2');
+      if (t) { t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '1'); }
+    }
+    if (document.body.id !== 'home') {
+      document.querySelectorAll('.venta > h3, .alquiler > h3, #ficha h3, .colDch h3').forEach(function (h) {
+        h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2');
+      });
+      document.querySelectorAll('.venta h4, .alquiler h4, #ficha h4').forEach(function (h) {
+        h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '3');
+      });
+    } else {
+      document.querySelectorAll('h3').forEach(function (h) {
+        if (h.closest('.venta, .alquiler')) return;
+        h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2');
+      });
+    }
+
+    // Desplegables del buscador con teclado
+    document.querySelectorAll('.globalSelector').forEach(function (g) {
+      if (g.hasAttribute('data-txx')) return;
+      g.setAttribute('data-txx', '');
+      // Inmoweb abre la lista al pulsar .value y elige al pulsar el <a> de cada opción
+      var valor = g.querySelector('.value') || g;
+      var pulsa = function (x) { x.click(); };
+      var linea = g.closest('.line'), lab = linea && linea.querySelector('label');
+      g.setAttribute('role', 'group');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('aria-label', lab ? limpio(lab.textContent) : 'Opciones');
+      g.querySelectorAll('li').forEach(function (li) { li.setAttribute('tabindex', '0'); });
+      g.addEventListener('keydown', function (e) {
+        var li = e.target.closest('li');
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target.closest('a.remove')) return;
+          e.preventDefault();
+          pulsa(li ? li.querySelector('a') || li : valor);
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          var ls = [].filter.call(g.querySelectorAll('li'), function (x) { return x.offsetHeight; });
+          var i = ls.indexOf(li) + (e.key === 'ArrowDown' ? 1 : -1);
+          if (ls[i]) ls[i].focus();
+        } else if (e.key === 'Escape' && g.classList.contains('opened')) { pulsa(valor); g.focus(); }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     5e. ¿VENDES O ALQUILAS?: FORMULARIO CORTO
+     El de captación pide 11 datos obligatorios y el panel no deja quitar
+     campos. Se usa el de contacto de Inmoweb (nombre, correo, teléfono y
+     comentarios) y se le añade vender/alquilar y la dirección, que viajan
+     dentro de "Comentarios". Envío, captcha y avisos son los de Inmoweb.
+     Si este código fallara, el menú abre el formulario largo de siempre.
+     ------------------------------------------------------------------ */
+  function vender() {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (/^(https?:\/\/(www\.)?txitxarra\.com)?\/form_captacion\/?$/.test(a.getAttribute('href'))) a.setAttribute('href', '/contact/#vender');
+    });
+    // Quien llega desde Google al formulario largo tiene arriba el acceso al corto
+    var tx = /^\/form_captacion\/?$/.test(location.pathname) && document.querySelector('#seccionInterna .texto');
+    if (tx) {
+      tx.innerHTML = '<p>Déjanos tus datos y te llamamos. Llevamos más de 30 años en la intermediación inmobiliaria.</p>' +
+        '<p><a class="txx-atajo" href="/contact/#vender">Quiero que me llaméis</a></p>' +
+        '<p>Si prefieres darnos ya todos los detalles, rellena este formulario. Los campos marcados con * son obligatorios.</p>';
+    }
+    window.addEventListener('hashchange', function () { if (/^\/contact\/?$/.test(location.pathname)) location.reload(); });
+    var f = document.getElementById('frmContact');
+    if (!f || !(location.hash === '#vender' || document.documentElement.hasAttribute('data-vender'))) return;
+    var com = f.querySelector('textarea[name="comment"]'), lin = com && com.closest('.line');
+    if (!lin) return;
+    document.body.classList.add('txx-vender');
+    document.title = '¿Vendes o alquilas? | Inmobiliaria Txitxarra, Santurtzi';
+    var h = document.querySelector('#contacto h2'), t = document.querySelector('#contacto .texto');
+    if (h) h.textContent = '¿Vendes o alquilas?';
+    if (t) t.textContent = 'Déjanos tus datos y te llamamos. Llevamos más de 30 años en la intermediación inmobiliaria.';
+    document.querySelectorAll('#navLinks li.contact').forEach(function (l) { l.classList.remove('active'); });
+    document.querySelectorAll('#navLinks li.captacion').forEach(function (l) { l.classList.add('active'); });
+
+    var caja = document.createElement('div');
+    caja.className = 'txx-corto';
+    caja.innerHTML =
+      '<div class="txx-que" role="radiogroup" aria-labelledby="txx-que-t"><span id="txx-que-t">¿Qué quieres hacer?</span>' +
+      '<label><input type="radio" form="txx-aparte" name="txx_que" value="Vender" checked> Vender</label>' +
+      '<label><input type="radio" form="txx-aparte" name="txx_que" value="Alquilar"> Alquilar</label></div>';
+    var dir = document.createElement('div');
+    dir.className = 'line txx-dir';
+    dir.innerHTML = '<label for="txx-dir">Dirección del piso o local</label><div><input id="txx-dir" type="text" autocomplete="street-address"></div>';
+    var mas = document.createElement('div');
+    mas.className = 'line txx-extra';
+    mas.innerHTML = '<label for="txx-extra">¿Algo más? (opcional)</label><div><textarea id="txx-extra" rows="3"></textarea></div>';
+    f.querySelector('.line.name').parentNode.insertBefore(caja, f.querySelector('.line.name'));
+    lin.parentNode.insertBefore(dir, lin);
+    lin.parentNode.insertBefore(mas, lin);
+    lin.style.setProperty('display', 'none', 'important');
+    var junta = function () {
+      var d = f.querySelector('#txx-dir').value.trim(), e = f.querySelector('#txx-extra').value.trim();
+      com.value = 'Quiere ' + f.querySelector('.txx-que input:checked').value.toLowerCase() + '. Dirección: ' + (d || 'sin indicar') + '.' + (e ? ' Comentario: ' + e : '');
+    };
+    // form="txx-aparte" evita que la opción viaje como un campo más
+    caja.addEventListener('change', junta);
+    f.addEventListener('input', junta);
+    junta();
+    var b = f.querySelector('button[name="btnContacto"]');
+    if (b) b.textContent = 'Quiero que me llaméis';
   }
 
   /* ------------------------------------------------------------------
@@ -261,6 +467,14 @@
     try { a11y(); }       catch (e) { console.warn('[txx] a11y', e); }
     try { vacios(); }     catch (e) { console.warn('[txx] vacios', e); }
     try { jsonld(); }     catch (e) { console.warn('[txx] jsonld', e); }
+    try { captacion(); }  catch (e) { console.warn('[txx] captacion', e); }
+    try { enlaces(); }    catch (e) { console.warn('[txx] enlaces', e); }
+    try { vender(); }     catch (e) { console.warn('[txx] vender', e); }
+    try { nombres(); }    catch (e) { console.warn('[txx] nombres', e); }
     try { canonical(); }  catch (e) { console.warn('[txx] canonical', e); }
+  });
+  // Los plugins de fotos terminan después: se repasa al cargar
+  window.addEventListener('load', function () {
+    setTimeout(function () { try { nombres(); } catch (e) { console.warn('[txx] nombres', e); } }, 800);
   });
 })();
