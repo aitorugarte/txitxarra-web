@@ -1426,3 +1426,9 @@ html body #navegacion li.promocion:not(#a#b#c) h3{ background:var(--txx-navy) !i
 /* Ventanas: nunca más altas que la pantalla (en portátiles se cortaba el título) */
 @media (min-width:1024px){ html body .modal:not(#a#b#c){ max-height:calc(100vh - 24px) !important; min-height:0 !important; } html body .modal form.simulator{ max-height:calc(100vh - 170px) !important; overflow-y:auto !important; } }
 html body .modal form{ overflow-x:hidden !important; }
+/* "Ordenar por" se abre y se cierra solo al pulsar (en móvil se quedaba abierto) */
+html body #filtroResultadoAbrir:not(.txx-abierto){ display:none !important; }
+/* control de precio: se arrastra con el dedo y con un tirador de tamaño cómodo */
+html body .ui-slider{ touch-action:pan-y; }
+html body .ui-slider .ui-slider-handle{ touch-action:none; }
+html body .ui-slider .ui-slider-handle::after{ content:""; position:absolute; inset:-13px; }

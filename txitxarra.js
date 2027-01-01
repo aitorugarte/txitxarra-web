@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.1.2 — enero 2027
+ *  v1.1.3 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -420,9 +420,29 @@
       pon(false);
       b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); pon(!l.classList.contains('txx-abierto')); });
       b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } });
-      document.addEventListener('click', function (e) { if (!l.contains(e.target)) pon(false); });
+      ['click', 'touchstart'].forEach(function (t) { document.addEventListener(t, function (e) { if (!l.contains(e.target) && !b.contains(e.target)) pon(false); }, { passive: true }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pon(false); });
     }
+    // El control de precio de Inmoweb (jQuery UI) solo entiende el ratón: se le traduce el dedo
+    // (se escucha en el documento porque Inmoweb crea el control más tarde)
+    var raton = function (tipo, t, d) { d.dispatchEvent(new MouseEvent(tipo, { bubbles: true, cancelable: true, view: window, clientX: t.clientX, clientY: t.clientY, screenX: t.screenX, screenY: t.screenY, button: 0, buttons: tipo === 'mouseup' ? 0 : 1 })); };
+    var arrastra = false;
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1 || !e.target.closest || !e.target.closest('.ui-slider')) return;
+      arrastra = true; raton('mousedown', e.changedTouches[0], e.target);
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!arrastra) return;
+      if (e.cancelable) e.preventDefault();
+      raton('mousemove', e.changedTouches[0], document);
+    }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(function (n) {
+      document.addEventListener(n, function (e) {
+        if (!arrastra) return;
+        arrastra = false; if (e.cancelable) e.preventDefault();
+        raton('mouseup', e.changedTouches[0], document);
+      }, { passive: false });
+    });
     // En la vista horizontal Inmoweb marca dos botones a la vez
     var vh = document.querySelector('.vistaResultados a[data-tipo="box_horizontal"].activo'), vv = document.querySelector('.vistaResultados a[data-tipo="box_vertical"].activo');
     if (vh && vv && document.querySelector('#offers.box_horizontal')) vv.classList.remove('activo');
