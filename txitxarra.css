@@ -2,7 +2,7 @@
  *  txitxarra.css — capa de estilos sobre la plantilla estructura_02 / tema_4
  *  Carga:  <link rel="stylesheet" href=".../txitxarra.css?v=1">
  *  No desactiva ninguna hoja de Inmoweb. Gana por especificidad (html body).
- *  v1.1.1 — enero 2027
+ *  v1.1.2 — enero 2027
  * ========================================================================== */
 
 /* ---------------------------------------------------------------- TOKENS */
@@ -1283,28 +1283,138 @@ html body #content form .txx-que input{ appearance:auto !important; -webkit-appe
 html body #content form .txx-que input::before{ display:none !important; }
 html body #content form .txx-que label:focus-within{ outline:3px solid var(--txx-minio); outline-offset:2px; }
 html body.txx-vender #frmContact button[name="btnContacto"]{ width:100% !important; float:none !important; min-height:50px !important; font-size:17px !important; }
-html body.txx-vender #contacto #frmContact label{ position:static !important; transform:none !important; top:auto !important; left:auto !important; margin-left:0 !important; opacity:1 !important; }
-html body.txx-vender #contacto #frmContact .txx-que label{ width:auto !important; margin:0 !important; }
-html body.txx-vender #contacto #frmContact .line:not(.checkbox) input, html body.txx-vender #contacto #frmContact .line textarea{ margin:0 0 16px !important; width:100% !important; }
-html body.txx-vender #contacto #frmContact .line textarea{ min-height:96px; height:96px; }
-html body.txx-vender #contacto #frmContact .line{ float:none !important; margin:0 0 4px !important; width:100% !important; }
-html body.txx-vender #contacto #frmContact .line.checkbox{ margin-bottom:14px !important; }
-html body.txx-vender #contacto #frmContact .line.checkbox p, html body.txx-vender #contacto #frmContact .line.checkbox a{ font-size:15px !important; }
+html body #contacto #frmContact label{ position:static !important; transform:none !important; top:auto !important; left:auto !important; margin-left:0 !important; opacity:1 !important; }
+html body #contacto #frmContact .txx-que label{ width:auto !important; margin:0 !important; }
+html body #contacto #frmContact .line:not(.checkbox) input, html body #contacto #frmContact .line textarea{ margin:0 0 16px !important; width:100% !important; }
+html body #contacto #frmContact .line textarea{ min-height:96px; height:96px; }
+html body #contacto #frmContact .line{ float:none !important; margin:0 0 4px !important; width:100% !important; }
+html body #contacto #frmContact .line.checkbox{ margin-bottom:14px !important; }
+html body #contacto #frmContact .line.checkbox p, html body #contacto #frmContact .line.checkbox a{ font-size:15px !important; }
 html body.txx-vender #contacto .datosContacto{ float:none !important; width:100% !important; }
-html body.txx-vender #contacto .datosContacto #frmContact div.line button.btn, html body.txx-vender #contacto #frmContact div.line button.btn{ width:100% !important; height:50px !important; line-height:50px !important; float:none !important; }
+html body.txx-vender #contacto .datosContacto #frmContact div.line button.btn, html body #contacto #frmContact div.line button.btn{ width:100% !important; height:50px !important; line-height:50px !important; float:none !important; }
 @media (min-width:768px){ html body.txx-vender #contacto h2{ padding-left:0 !important; } html body.txx-vender #contacto .datosContacto{ display:block !important; width:620px !important; margin:0 auto !important; } }
-html body.txx-vender #contacto #frmContact .line::before, html body.txx-vender #contacto #frmContact .line > div::before, html body.txx-vender #contacto #frmContact .line > label::before, html body.txx-vender #contacto #frmContact .line:not(.captcha) i{ display:none !important; }
-html body.txx-vender #contacto #frmContact .txx-que label{ position:relative !important; justify-content:center; transition:none !important; }
-html body.txx-vender #contacto #frmContact .txx-que input{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; opacity:0 !important; margin:0 !important; cursor:pointer; }
+html body #contacto #frmContact .line::before, html body #contacto #frmContact .line > div::before, html body #contacto #frmContact .line > label::before, html body #contacto #frmContact .line:not(.captcha) i{ display:none !important; }
+html body #contacto #frmContact .txx-que label{ position:relative !important; justify-content:center; transition:none !important; }
+html body #contacto #frmContact .txx-que input{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; opacity:0 !important; margin:0 !important; cursor:pointer; }
 html body.txx-vender #contacto .texto{ float:none !important; height:auto !important; position:static !important; clear:both; }
 html body.txx-vender #contacto .datosContacto{ margin-top:0 !important; position:static !important; clear:both; top:auto !important; }
 html body.txx-vender #contacto .datosContacto form, html body.txx-vender #contacto .datosContacto fieldset{ padding-left:0 !important; padding-right:0 !important; margin-left:0 !important; margin-right:0 !important; width:100% !important; }
 html body.txx-vender #contacto .sucursales{ display:none !important; }
 html body.txx-vender #contacto .datosContacto form{ float:none !important; max-width:none !important; }
 html body.txx-vender #contacto .datosContacto{ padding:0 !important; }
-html body.txx-vender #contacto .datosContacto > form, html body.txx-vender #contacto #frmContact fieldset{ max-width:none !important; }
+html body.txx-vender #contacto .datosContacto > form, html body #contacto #frmContact fieldset{ max-width:none !important; }
 html body #seccionInterna .texto a.txx-atajo{ display:inline-flex !important; align-items:center; min-height:50px; margin:14px 0; padding:0 24px !important; border-radius:4px; background:var(--txx-navy) !important; color:#fff !important; font-weight:700; text-decoration:none !important; }
 html body #seccionInterna .texto a.txx-atajo:hover{ background:var(--txx-navy-deep) !important; }
 @media (min-width:768px){ html body #seccionInterna > h2{ padding-left:0 !important; } }
 /* El logo se sube al doble de tamaño para que se vea nítido: aquí se fija su ancho de siempre */
 @media (min-width:768px){ html body #logo a img, html body#home #logo a img{ max-width:327px !important; max-height:61px !important; width:auto !important; height:auto !important; } }
+
+/* ============================================ 25. REPASO: ERRORES ENCONTRADOS AL PROBAR */
+/* Desplegables del buscador: en Windows salían con dos barras y más anchos que el campo */
+html body .globalSelector > ul{ overflow-x:hidden !important; overflow-y:auto !important; width:100% !important; min-width:0 !important; max-height:300px !important; box-sizing:border-box !important; scrollbar-width:thin; }
+html body .globalSelector.multiple > ul{ min-width:min(100%,295px) !important; }
+/* Ventana de búsqueda avanzada: la cabecera la tapaba */
+html body #buscador.txx-encima{ z-index:1200 !important; }
+/* «Ordenar por»: el ratón lo abría y el clic lo cerraba */
+html body .filtroResultados #filtroResultadoAbrir.txx-abierto{ display:block !important; }
+html body .filtroResultados #filtroResultadoAbrir{ z-index:60; max-height:70vh; overflow-y:auto; }
+html body .filtroResultados #filtroResultadoAbrir a{ opacity:1 !important; color:var(--txx-ink) !important; }
+html body .filtroResultados #filtroResultadoAbrir a.activo, html body .filtroResultados #filtroResultadoAbrir a:hover{ color:#fff !important; background:var(--txx-navy) !important; }
+/* Vista de mapa: las tarjetas tapaban el mapa */
+html body #offers.box_mapa #listOffers > .row{ display:none !important; }
+/* Vista horizontal: una tarjeta por fila, foto a la izquierda */
+html body #offers.box_horizontal .row{ display:block !important; }
+@media (min-width:768px){
+  html body #offers.box_horizontal .row > .venta, html body #offers.box_horizontal .row > .alquiler{ display:grid !important; grid-template-columns:320px minmax(0,1fr); grid-template-rows:auto 1fr; margin:0 0 22px !important; }
+  html body #offers.box_horizontal .venta > figure, html body #offers.box_horizontal .alquiler > figure{ grid-column:1; grid-row:1 / 3; width:100% !important; float:none !important; margin:0 !important; align-self:start; }
+  html body #offers.box_horizontal .venta > h3, html body #offers.box_horizontal .alquiler > h3{ grid-column:2; grid-row:1; width:auto !important; float:none !important; margin:0 !important; }
+  html body #offers.box_horizontal .venta > .contenido, html body #offers.box_horizontal .alquiler > .contenido{ grid-column:2; grid-row:2; width:auto !important; float:none !important; margin:0 !important; height:auto !important; }
+}
+html body #offers.box_horizontal .venta .contenido .precio, html body #offers.box_horizontal .alquiler .contenido .precio{ position:static !important; }
+html body #offers.box_horizontal .descripcionCaracteristicas{ padding-left:0 !important; margin:0 !important; width:auto !important; }
+html body #offers.box_horizontal .acciones{ display:block !important; float:none !important; width:auto !important; background:none !important; }
+html body #offers.box_horizontal .venta ul.caracteristicas, html body #offers.box_horizontal .alquiler ul.caracteristicas{ display:flex !important; }
+html body #offers.box_horizontal h3{ padding-right:20px; }
+/* Tabla del listado, en el azul de la web */
+html body #content table thead th, html body #content table thead td, html body #content table tr.cabecera td{ background:var(--txx-navy) !important; color:#fff !important; }
+/* Buscador de la portada: sobraba una línea arriba y «Buscar» quedaba solo en otra fila */
+html body #buscador div#openProperty form, html body #buscador div#openProperty > form#refForm{ border-top:0 !important; }
+@media (min-width:1024px){
+  html body #buscador div#openProperty > form#globalForm > fieldset{ grid-template-columns:repeat(4,minmax(0,1fr)) 160px 140px !important; align-items:end !important; }
+}
+/* Titulares alineados con el contenido */
+html body article.headerPage h1, html body article.offers h2, html body #contacto h2, html body .seccionInterna h2, html body #seccionInterna > h2{ padding-left:0 !important; }
+@media (min-width:768px){
+  html body #offers.box_horizontal .row > .venta, html body #offers.box_horizontal .row > .alquiler{ padding:0 !important; grid-template-rows:auto 1fr !important; }
+  html body #offers.box_horizontal .venta > h3, html body #offers.box_horizontal .alquiler > h3{ padding:18px 20px 0 !important; align-self:end; }
+  html body #offers.box_horizontal .venta > figure .mask, html body #offers.box_horizontal .alquiler > figure .mask{ top:0 !important; }
+}
+html body #offers.box_horizontal .contenido > .precio, html body #offers.box_horizontal .contenido > .precio p{ margin:0 !important; left:0 !important; }
+html body #offers.box_horizontal .contenido > .precio{ padding:2px 20px 0 !important; }
+html body #offers.box_horizontal .contenido > .descripcionCaracteristicas{ padding:8px 20px 0 !important; }
+html body #offers.box_horizontal .descripcionCaracteristicas > *{ margin-left:0 !important; }
+html body #offers.box_horizontal .contenido .acciones{ padding:12px 20px 18px !important; margin:0 !important; height:auto !important; }
+html body #offers.box_horizontal .contenido .acciones a{ width:auto !important; display:inline-flex !important; }
+/* vista horizontal: fuera la franja azul de detrás del botón; título y precio en la misma línea */
+html body #content #offers.box_horizontal .venta .contenido div.acciones, html body #content #offers.box_horizontal .alquiler .contenido div.acciones{ background:transparent !important; border:0 !important; }
+@media (min-width:768px){ html body #offers.box_horizontal .venta > h3, html body #offers.box_horizontal .alquiler > h3{ padding-left:45px !important; } html body #offers.box_horizontal figure .mask .referencia{ margin-top:14px !important; } }
+/* los desplegables sencillos habían perdido la flecha */
+html body #content form select, html body .modal form select{ appearance:none; -webkit-appearance:none; padding-right:34px !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23164B7F' stroke-width='2'/%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-position:right 12px center !important; }
+/* Contacto: etiquetas encima, sin iconos descolocados, y los datos de la oficina a la izquierda */
+html body #contacto #frmContact .line:not(.checkbox):not(.captcha) > div{ float:none !important; width:100% !important; margin:0 !important; padding:0 !important; }
+html body #contacto #frmContact .line:not(.checkbox) > label{ display:block !important; margin:0 0 4px !important; font-size:16px !important; font-weight:700 !important; }
+html body #contacto #frmContact .line.checkbox > div{ float:none !important; width:auto !important; }
+html body:not(.txx-vender) #contacto > .texto{ margin:16px 0 22px !important; font-size:17px !important; }
+html body #contacto .sucursales address, html body #contacto .sucursales ul, html body #contacto .sucursales li{ text-align:left !important; }
+html body #contacto .sucursales li.agencia{ background:none !important; padding-left:0 !important; font:700 22px/1.3 var(--txx-display) !important; color:var(--txx-ink) !important; }
+html body #contacto .sucursales, html body #contacto .sucursales *{ border:0 !important; }
+html body #contacto .sucursales li{ margin-left:0 !important; margin-right:0 !important; padding-left:0 !important; }
+html body #contacto .sucursales li i{ width:22px; display:inline-block; color:var(--txx-navy) !important; }
+html body form.simulator #PlazAm ~ span{ display:none !important; }
+@media (min-width:768px){ html body #offers.box_horizontal figure .mask{ position:absolute !important; top:12px !important; right:10px !important; width:auto !important; left:auto !important; height:auto !important; overflow:visible !important; } html body #offers.box_horizontal figure .mask .referencia{ position:static !important; margin:0 !important; } }
+/* Población: la lista va por niveles; en móvil los niveles se ponían uno al lado de otro */
+html body .globalSelector > ul li:has(> ul){ display:block !important; height:auto !important; }
+html body .globalSelector > ul li:has(> ul) > a{ display:flex !important; }
+html body .globalSelector ul ul{ position:static !important; width:auto !important; }
+@media (max-width:1023px){
+  html.txx-ventana #navegacion, html.txx-ventana #logo, html.txx-ventana #idiomas, html.txx-ventana #whatsapp_chat, html.txx-ventana #toTop, html.txx-ventana .actionBar{ visibility:hidden !important; }
+  html body #buscador #refForm{ margin:0 10px !important; width:auto !important; }
+  html body #contacto > .datosContacto{ margin-top:0 !important; }
+  html body#property #toTop.flecha, html body:has(.actionBar) #toTop.flecha{ bottom:122px !important; }
+  /* barra de la ficha: el botón de la calculadora, con su nombre */
+  html body .actionBar ul{ display:block !important; width:100% !important; }
+  html body .actionBar li.calculator{ float:none !important; width:100% !important; border:0 !important; }
+  html body .actionBar li.calculator a{ display:flex !important; align-items:center; justify-content:center; gap:10px; width:100% !important; text-indent:0 !important; font-size:16px !important; color:#fff !important; }
+  html body .actionBar li.calculator a i{ margin:0 !important; width:auto !important; }
+}
+html body #buscador #refForm button.btn{ top:0 !important; right:0 !important; bottom:auto !important; height:44px !important; width:44px !important; margin:0 !important; border-radius:0 4px 4px 0 !important; }
+@media (max-width:767px){
+  html body #offers.box_horizontal .venta, html body #offers.box_horizontal .alquiler{ display:block !important; }
+  html body #offers.box_horizontal figure, html body #offers.box_horizontal .venta > h3, html body #offers.box_horizontal .alquiler > h3, html body #offers.box_horizontal .contenido{ float:none !important; width:100% !important; }
+  html body #offers.box_horizontal .contenido{ padding:0 !important; }
+}
+/* Franja que aparece al bajar por la ficha: la foto se estiraba y ocupaba media pantalla */
+html body #fichaScroll{ height:74px !important; overflow:hidden !important; }
+html body #fichaScroll figure, html body #fichaScroll figure img{ width:95px !important; height:54px !important; }
+html body #fichaScroll figure img{ object-fit:cover !important; display:block !important; }
+@media (max-width:1023px){
+  html body .actionBar{ display:block !important; }
+  html body .actionBar li.calculator, html body .actionBar li.calculator a{ width:100vw !important; max-width:100% !important; color:#fff !important; height:50px !important; }
+  html body .actionBar li.calculator a{ padding:0 !important; }
+  html body .actionBar li.calculator a i{ height:auto !important; position:static !important; }
+  html body #buscador div#openProperty > form#refForm{ width:calc(100% - 20px) !important; box-sizing:border-box !important; }
+}
+html body #buscador #refForm button.btn{ min-height:0 !important; max-height:44px !important; }
+@media (max-width:767px){
+  html body #offers.box_horizontal figure{ height:auto !important; }
+  html body #offers.box_horizontal figure .sliderPropiedad, html body #offers.box_horizontal figure .sliderPrincipal, html body #offers.box_horizontal figure .swiper-container{ width:100% !important; max-width:none !important; height:auto !important; }
+  html body #offers.box_horizontal figure .swiper-wrapper, html body #offers.box_horizontal figure .swiper-slide{ height:auto !important; }
+  html body #offers.box_horizontal figure .swiper-slide img{ width:100% !important; height:auto !important; aspect-ratio:16/10; object-fit:cover; }
+}
+@media (max-width:1023px){
+  html body .actionBar:not(#a#b#c) li.calculator, html body .actionBar:not(#a#b#c) li.calculator a{ width:100% !important; max-width:none !important; color:#fff !important; display:flex !important; justify-content:center !important; overflow:visible !important; text-align:center !important; }
+  html body .actionBar:not(#a#b#c) li.calculator a i{ margin:0 !important; width:auto !important; left:auto !important; }
+}
+@media (max-width:767px){
+  html body #offers.box_horizontal:not(#a#b#c) .venta figure, html body #offers.box_horizontal:not(#a#b#c) .alquiler figure{ width:100% !important; max-width:none !important; flex:none !important; float:none !important; height:auto !important; }
+}

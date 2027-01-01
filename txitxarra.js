@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.1.1 — enero 2027
+ *  v1.1.2 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -408,6 +408,49 @@
   }
 
   /* ------------------------------------------------------------------
+     5g. «ORDENAR POR» Y BÚSQUEDA AVANZADA
+     ------------------------------------------------------------------ */
+  function menus() {
+    var b = document.getElementById('abreFiltroResultado'), l = document.getElementById('filtroResultadoAbrir');
+    if (b && l) {
+      // Inmoweb lo abre al pasar el ratón y lo cerraba al hacer clic
+      if (window.jQuery) window.jQuery(b).off('click');
+      b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); b.setAttribute('aria-controls', 'filtroResultadoAbrir');
+      var pon = function (v) { l.classList.toggle('txx-abierto', v); b.setAttribute('aria-expanded', String(v)); };
+      pon(false);
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); pon(!l.classList.contains('txx-abierto')); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } });
+      document.addEventListener('click', function (e) { if (!l.contains(e.target)) pon(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pon(false); });
+    }
+    // En la vista horizontal Inmoweb marca dos botones a la vez
+    var vh = document.querySelector('.vistaResultados a[data-tipo="box_horizontal"].activo'), vv = document.querySelector('.vistaResultados a[data-tipo="box_vertical"].activo');
+    if (vh && vv && document.querySelector('#offers.box_horizontal')) vv.classList.remove('activo');
+    // Simulador de hipotecas: la plantilla deja los años fuera de su desplegable
+    document.querySelectorAll('form.simulator option').forEach(function (o) {
+      if (o.parentElement.closest('select')) return;
+      var s = o.parentElement.querySelector('select');
+      if (s) s.appendChild(o);
+    });
+    var m = document.getElementById('buscadorAvanzado'), c = document.getElementById('buscador');
+    if (m && c && c.contains(m)) {
+      var mira = function () { c.classList.toggle('txx-encima', getComputedStyle(m).display !== 'none'); };
+      new MutationObserver(mira).observe(m, { attributes: true, attributeFilter: ['style', 'class'] });
+      mira();
+    }
+    // Con una ventana abierta, la cabecera y los botones flotantes no la tapan en móvil
+    var ve = function () {
+      var hay = [].some.call(document.querySelectorAll('.modal'), function (e) { return e.offsetWidth > 0; });
+      document.documentElement.classList.toggle('txx-ventana', hay);
+    };
+    document.querySelectorAll('.modal').forEach(function (e) {
+      for (var n = e, i = 0; n && n !== document.body && i < 3; n = n.parentElement, i++)
+        new MutationObserver(ve).observe(n, { attributes: true, attributeFilter: ['style', 'class'] });
+    });
+    ve();
+  }
+
+  /* ------------------------------------------------------------------
      5e. ¿VENDES O ALQUILAS?: FORMULARIO CORTO
      El de captación pide 11 datos obligatorios y el panel no deja quitar
      campos. Se usa el de contacto de Inmoweb (nombre, correo, teléfono y
@@ -495,6 +538,7 @@
     try { vacios(); }     catch (e) { console.warn('[txx] vacios', e); }
     try { jsonld(); }     catch (e) { console.warn('[txx] jsonld', e); }
     try { captacion(); }  catch (e) { console.warn('[txx] captacion', e); }
+    try { menus(); }      catch (e) { console.warn('[txx] menus', e); }
     try { enlaces(); }    catch (e) { console.warn('[txx] enlaces', e); }
     try { vender(); }     catch (e) { console.warn('[txx] vender', e); }
     try { nombres(); }    catch (e) { console.warn('[txx] nombres', e); }
