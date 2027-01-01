@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.1.0 — enero 2027
+ *  v1.1.1 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -381,6 +381,33 @@
   }
 
   /* ------------------------------------------------------------------
+     5f. DATOS QUE NO SE TRADUCEN
+     El euskera lo pone Google Translate y convertía el correo en
+     «higiezinak@txitxarra.com». Se protege en cualquier idioma.
+     ------------------------------------------------------------------ */
+  function sinTraducir() {
+    var fija = function (e) { e.setAttribute('translate', 'no'); e.classList.add('notranslate'); };
+    document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"], a[href*="wa.me"], .email span, .tlf, .agencia, .direccion, .poblacionProvincia').forEach(fija);
+    // Correos, web y nombre escritos como texto suelto
+    var re = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?:www\.)?txitxarra\.com|Inmobiliaria Txitxarra/gi;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, lista = [];
+    while ((n = w.nextNode())) {
+      re.lastIndex = 0;
+      if (re.test(n.data) && !n.parentElement.closest('.notranslate,.globalSelector,script,style,textarea,select,option,title')) lista.push(n);
+    }
+    lista.forEach(function (t) {
+      var f = document.createDocumentFragment(), i = 0;
+      t.data.replace(re, function (m, pos) {
+        f.appendChild(document.createTextNode(t.data.slice(i, pos)));
+        var s = document.createElement('span'); s.textContent = m; fija(s); f.appendChild(s);
+        i = pos + m.length; return m;
+      });
+      f.appendChild(document.createTextNode(t.data.slice(i)));
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+
+  /* ------------------------------------------------------------------
      5e. ¿VENDES O ALQUILAS?: FORMULARIO CORTO
      El de captación pide 11 datos obligatorios y el panel no deja quitar
      campos. Se usa el de contacto de Inmoweb (nombre, correo, teléfono y
@@ -471,6 +498,7 @@
     try { enlaces(); }    catch (e) { console.warn('[txx] enlaces', e); }
     try { vender(); }     catch (e) { console.warn('[txx] vender', e); }
     try { nombres(); }    catch (e) { console.warn('[txx] nombres', e); }
+    try { sinTraducir(); } catch (e) { console.warn('[txx] sinTraducir', e); }
     try { canonical(); }  catch (e) { console.warn('[txx] canonical', e); }
   });
   // Los plugins de fotos terminan después: se repasa al cargar
