@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.2.0 — enero 2027
+ *  v1.2.1 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -540,7 +540,7 @@
      Inmoweb deja en castellano.
      ------------------------------------------------------------------ */
   var EU = {
-    'Ir al contenido': 'Joan edukira', 'Inicio': 'Hasiera', 'Comprar': 'Erosi', 'Alquilar': 'Alokatu', 'Vender': 'Saldu',
+    'Inmobiliaria Txitxarra': 'Inmobiliaria Txitxarra', 'Ir al contenido': 'Joan edukira', 'Inicio': 'Hasiera', 'Comprar': 'Erosi', 'Alquilar': 'Alokatu', 'Vender': 'Saldu',
     '¿Vendes o alquilas?': 'Saldu edo alokatu nahi duzu?', '¿Vendes o Alquilas?': 'Saldu edo alokatu nahi duzu?', 'La empresa': 'Enpresa', 'Contacto': 'Kontaktua', 'Buscador': 'Bilatzailea',
     'Español': 'Gaztelania', 'English': 'Ingelesa', 'Euskera': 'Euskara',
     'Tu inmobiliaria en Santurtzi': 'Zure higiezinen agentzia Santurtzin',
@@ -595,6 +595,12 @@
   };
   var SON = { 'Pisos': 'Pisuak', 'Trasteros': 'Trastelekuak', 'Locales comerciales': 'Lokalak', 'Garajes / Parkings': 'Garajeak', 'Piso': 'Pisua', 'Trastero': 'Trastelekua', 'Local comercial': 'Lokala', 'Garaje / Parking': 'Garajea' };
   var EN_INGLES = /^\/gb(\/|$)/.test(location.pathname);
+  // Al pasar de euskera a inglés, Google seguía traduciendo: se olvida su elección
+  if (EN_INGLES && !/googtrans/.test(location.hash) && /googtrans=/.test(document.cookie)) {
+    ['', '; domain=' + location.hostname, '; domain=.' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+    });
+  }
   function enEuskera() {
     return !EN_INGLES && (/googtrans\([a-z]+\|eu\)/.test(decodeURIComponent(location.hash)) || /googtrans=\/[a-z]+\/eu/.test(decodeURIComponent(document.cookie)));
   }

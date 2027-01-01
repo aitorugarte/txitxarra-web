@@ -1432,3 +1432,13 @@ html body #filtroResultadoAbrir:not(.txx-abierto){ display:none !important; }
 html body .ui-slider{ touch-action:pan-y; }
 html body .ui-slider .ui-slider-handle{ touch-action:none; }
 html body .ui-slider .ui-slider-handle::after{ content:""; position:absolute; inset:-13px; }
+/* Portada: el texto nuevo es más largo; que nunca llegue al buscador */
+@media (min-width:768px){
+  html body#home #slider #slideshow .nivo-caption{ width:min(1040px, calc(100vw - 60px)) !important; max-width:none !important; }
+  html body#home #slider #slideshow .nivo-caption p{ max-width:640px !important; }
+  html body#home[class] #slider #slideshow .nivo-caption h3, html body#home #slider #slideshow .nivo-caption h3{ max-width:none !important; }
+}
+@media (min-width:768px) and (max-width:1199px){ html body#home #slider #slideshow .nivo-caption h3{ font-size:40px !important; } }
+@media (max-width:359px){ html body#home #slider #slideshow .nivo-caption h3{ font-size:27px !important; } html body#home #slider #slideshow .nivo-caption p{ font-size:16px !important; line-height:1.4 !important; } }
+/* La barra del traductor de Google (40px) tapaba lo que va fijo arriba */
+html.translated-ltr body #fichaScroll, html.translated-ltr body #navegacion.fixed{ top:39px !important; }
