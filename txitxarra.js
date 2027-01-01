@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.1.3 — enero 2027
+ *  v1.2.0 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -178,7 +178,8 @@
       document.head.appendChild(s);
     }
 
-    add({
+    // Si los datos de la agencia ya vienen en la página (panel de Inmoweb), no se repiten
+    if (!/"RealEstateAgent"/.test([].map.call(document.querySelectorAll('script[type="application/ld+json"]'), function (s) { return s.textContent; }).join(''))) add({
       '@context': 'https://schema.org',
       '@type': 'RealEstateAgent',
       name: 'Inmobiliaria Txitxarra',
@@ -480,16 +481,16 @@
      ------------------------------------------------------------------ */
   function vender() {
     document.querySelectorAll('a[href]').forEach(function (a) {
-      if (/^(https?:\/\/(www\.)?txitxarra\.com)?\/form_captacion\/?$/.test(a.getAttribute('href'))) a.setAttribute('href', '/contact/#vender');
+      if (/^(https?:\/\/(www\.)?txitxarra\.com)?(\/gb)?\/form_captacion\/?$/.test(a.getAttribute('href'))) a.setAttribute('href', '/contact/#vender');
     });
     // Quien llega desde Google al formulario largo tiene arriba el acceso al corto
-    var tx = /^\/form_captacion\/?$/.test(location.pathname) && document.querySelector('#seccionInterna .texto');
+    var tx = /^(\/gb)?\/form_captacion\/?$/.test(location.pathname) && document.querySelector('#seccionInterna .texto');
     if (tx) {
       tx.innerHTML = '<p>Déjanos tus datos y te llamamos. Llevamos más de 30 años en la intermediación inmobiliaria.</p>' +
         '<p><a class="txx-atajo" href="/contact/#vender">Quiero que me llaméis</a></p>' +
         '<p>Si prefieres darnos ya todos los detalles, rellena este formulario. Los campos marcados con * son obligatorios.</p>';
     }
-    window.addEventListener('hashchange', function () { if (/^\/contact\/?$/.test(location.pathname)) location.reload(); });
+    window.addEventListener('hashchange', function () { if (/^(\/gb)?\/contact\/?$/.test(location.pathname) && !/googtrans/.test(location.hash)) location.reload(); });
     var f = document.getElementById('frmContact');
     if (!f || !(location.hash === '#vender' || document.documentElement.hasAttribute('data-vender'))) return;
     var com = f.querySelector('textarea[name="comment"]'), lin = com && com.closest('.line');
@@ -531,6 +532,135 @@
   }
 
   /* ------------------------------------------------------------------
+     7. IDIOMAS
+     Euskera: Inmoweb solo ofrece el traductor de Google. Los textos fijos
+     (menús, botones, formularios, páginas) se ponen aquí, redactados, y se
+     marcan para que Google no los toque. Las descripciones las sigue
+     traduciendo él. Inglés: los textos que añade este fichero y los que
+     Inmoweb deja en castellano.
+     ------------------------------------------------------------------ */
+  var EU = {
+    'Ir al contenido': 'Joan edukira', 'Inicio': 'Hasiera', 'Comprar': 'Erosi', 'Alquilar': 'Alokatu', 'Vender': 'Saldu',
+    '¿Vendes o alquilas?': 'Saldu edo alokatu nahi duzu?', '¿Vendes o Alquilas?': 'Saldu edo alokatu nahi duzu?', 'La empresa': 'Enpresa', 'Contacto': 'Kontaktua', 'Buscador': 'Bilatzailea',
+    'Español': 'Gaztelania', 'English': 'Ingelesa', 'Euskera': 'Euskara',
+    'Tu inmobiliaria en Santurtzi': 'Zure higiezinen agentzia Santurtzin',
+    'Te ayudamos a comprar, vender o alquilar tu piso, local o garaje. Más de 30 años en la intermediación inmobiliaria.': 'Pisua, lokala edo garajea erosi, saldu edo alokatu nahi duzu? Lagunduko dizugu. 30 urte baino gehiago daramatzagu higiezinen bitartekaritzan.',
+    'Venta': 'Salgai', 'Alquiler': 'Alokairuan', 'Ver todas': 'Ikusi guztiak',
+    'Garajes / Parkings': 'Garajeak', 'Locales comerciales': 'Lokalak', 'Pisos': 'Pisuak', 'Trasteros': 'Trastelekuak',
+    'Buscar inmuebles': 'Bilatu higiezinak', 'Nº de referencia': 'Erreferentzia-zenbakia', 'Nº de referencia:': 'Erreferentzia:', 'Indique la referencia': 'Idatzi erreferentzia', 'Buscar': 'Bilatu',
+    'Tipo de operación': 'Erosi edo alokatu', 'Tipo de operación:': 'Eragiketa:', 'Tipo de operación*': 'Eragiketa*', 'Indique el tipo de operación': 'Aukeratu eragiketa',
+    'Tipo de propiedad': 'Higiezin mota', 'Tipo de propiedad:': 'Higiezin mota:', 'Tipo de propiedad*': 'Higiezin mota*', 'Indique el tipo de inmueble': 'Aukeratu higiezin mota',
+    'Población': 'Herria', 'Población:': 'Herria:', 'Población*': 'Herria*', 'Seleccione al menos 1 población': 'Aukeratu gutxienez herri bat', 'España': 'Espainia',
+    'Zona Avda. Murrieta': 'Murrieta hiribidea', 'Zona Centro': 'Erdialdea', 'Zona Itsasalde': 'Itsasalde', 'Zona José Miguel de Barandiarán': 'Jose Migel Barandiaran', 'Zona Kabiezes': 'Kabiezes', 'Zona Las Viñas': 'Las Viñas', 'Zona Mamariga': 'Mamariga', 'Zona San Juan de Dios/ Grupo Serantes': 'San Juan de Dios / Serantes', 'Zona Santa Eulalia': 'Santa Eulalia', 'Zona Txitxarra': 'Txitxarra',
+    'Habitaciones': 'Logelak', 'Habitaciones:': 'Logelak:', 'Indique el número de dormitorios': 'Aukeratu logela kopurua', 'Todos los precios': 'Prezio guztiak',
+    'Elige al menos un criterio para activar la búsqueda.': 'Bilatzeko, aukeratu gutxienez irizpide bat.',
+    'Búsqueda Avanzada': 'Bilaketa aurreratua', 'Características': 'Ezaugarriak', 'Características:': 'Ezaugarriak:', 'de': 'min.', 'a': 'max.',
+    'Baños': 'Bainugelak', 'Baños:': 'Bainugelak:', 'Nº Aseos:': 'Komunak:', 'Sup. Útil (m': 'Azalera erabilgarria (m', 'Sup. Construida (m': 'Azalera eraikia (m', 'Sup. Parcela (m': 'Lurzatia (m',
+    'Sup. Útil': 'Azalera erabilgarria', 'Sup. Útil:': 'Azalera erabilgarria:', 'Sup. Construida': 'Azalera eraikia', 'Sup. Construida:': 'Azalera eraikia:', 'Sup. Parcela': 'Lurzatia', 'Sup. Parcela:': 'Lurzatia:', 'Sup. Cocina': 'Sukaldearen azalera', 'Sup. Salón': 'Egongelaren azalera',
+    'Detalle': 'Xehetasunak', 'Vistas': 'Bistak', 'Vistas:': 'Bistak:', 'Al mar': 'Itsasora', 'A la montaña': 'Mendira', 'A la piscina': 'Igerilekura', 'Al canal': 'Kanalera', 'Al campo de golf': 'Golf-zelaira', 'Despejadas': 'Bista zabalak', 'Panorámicas': 'Panoramikoak', 'Impresionantes': 'Ikusgarriak',
+    'Tipo de calefacción': 'Berogailua', 'Tipo de calefacción:': 'Berogailua:', 'Eléctrica': 'Elektrikoa', 'A gas': 'Gasekoa', 'A gas - Individual': 'Gasekoa, banakakoa', 'Radiante': 'Zoru erradiatzailea', 'Solar': 'Eguzki-energia', 'Otro': 'Bestelakoa',
+    'Obra Nueva': 'Obra berria', '1ª línea de mar': 'Itsasoaren ondoan', 'De entidad financiera': 'Banku batena', 'Amueblado': 'Altzariekin', 'Semi-Amueblado': 'Altzari batzuekin', 'Piscina': 'Igerilekua', 'Piscina:': 'Igerilekua:', 'Garaje': 'Garajea', 'Parking': 'Aparkalekua', 'Trastero': 'Trastelekua', 'Chimenea': 'Tximinia', 'Aire acondicionado': 'Aire girotua', 'Ascensor': 'Igogailua', 'Ascensor:': 'Igogailua:', 'Con amarre': 'Amarralekuarekin', 'Con tour virtual': 'Bisita birtualarekin', 'Con terraza': 'Terrazarekin', 'Admite mascotas': 'Animaliak onartzen dira', 'Domótica': 'Domotika', 'Comunitaria': 'Komunitatekoa', 'Comunitario': 'Komunitatekoa', 'Privada': 'Pribatua', 'Privado': 'Pribatua', 'Climatizada': 'Klimatizatua',
+    'Precio': 'Prezioa', 'Precio:': 'Prezioa:', 'Precio*': 'Prezioa*', 'Precio rebajado': 'Prezio beheratua', 'Precio rebajado:': 'Prezio beheratua:', 'Fecha de publicación': 'Argitaratze-data', 'Fecha de publicación:': 'Argitaratze-data:', 'Indiferente': 'Berdin da', 'Santurtzi (Indiferente)': 'Santurtzi osoa', 'Mes actual': 'Hilabete honetan', 'Últimos 7 días': 'Azken 7 egunetan', 'Últimas 48h': 'Azken 48 orduetan',
+    'Ven a vernos a la oficina': 'Etorri gure bulegora',
+    'Vendemos y alquilamos pisos, locales, garajes y trasteros en Santurtzi. Llevamos más de 30 años en la intermediación inmobiliaria.': 'Santurtziko pisuak, lokalak, garajeak eta trastelekuak saldu eta alokatzen ditugu. 30 urte baino gehiago daramatzagu higiezinen bitartekaritzan.',
+    'Oficina': 'Bulegoa', 'Teléfono': 'Telefonoa', 'Teléfono*': 'Telefonoa*', 'Escríbenos': 'Idatzi guri', 'Contactar': 'Jarri harremanetan', 'Foto de portada:': 'Azaleko argazkia:', ', recortada': ', moztua',
+    'Exclusiva': 'Esklusiban', 'Ver el piso': 'Ikusi pisua', 'Ver el garaje': 'Ikusi garajea', 'Ver el local': 'Ikusi lokala', 'Ver el trastero': 'Ikusi trastelekua', 'Ver el inmueble': 'Ikusi higiezina',
+    'Suscríbase aquí a nuestra lista de correos y será el primero en recibir nuestras noticias.': 'Eman izena eta jaso gure berriak beste inork baino lehen.', 'Tu correo electrónico': 'Zure helbide elektronikoa', 'Enviar': 'Bidali', 'Borrar': 'Garbitu',
+    'Acepto la política de privacidad y normas de uso de': 'Pribatutasun-politika eta erabilera-arauak onartzen ditut:', 'Acepto recibir información comercial de': 'Informazio komertziala jaso nahi dut:',
+    'Avisos legales': 'Lege-oharrak', '| Avisos legales': '| Lege-oharrak', 'Hecho con': 'Egilea:', 'Software inmobiliario': 'Higiezinen softwarea',
+    'Aviso de cookies': 'Cookieen oharra', 'Estas tecnologías pueden recopilar información sobre tu navegación, preferencias e interacciones con nuestra web para las finalidades indicadas.': 'Helburu horietarako, zure nabigazioari, lehentasunei eta webgunearen erabilerari buruzko datuak jaso ditzakete.', 'Utilizamos cookies propias y de terceros para garantizar el correcto funcionamiento de nuestra web, analizar la navegación y medir la audiencia, así como personalizar contenidos y anuncios en función de tus preferencias y hábitos de navegación.': 'Geure cookieak eta hirugarrenenak erabiltzen ditugu webguneak ondo funtziona dezan, nabigazioa aztertzeko, bisitak neurtzeko eta edukiak eta iragarkiak zure lehentasunetara egokitzeko.', 'Puede conocer la información completa sobre el uso de las cookies, su configuración, origen, finalidad y derechos en nuestra': 'Informazio osoa hemen duzu:', 'Política de Cookies': 'Cookie-politika', 'Estrictamente necesarias': 'Ezinbestekoak', 'Funcionales': 'Funtzionalak', 'Analíticas': 'Analitikoak', 'Marketing': 'Marketina', 'Aceptar todas': 'Onartu guztiak', 'Rechazar todo': 'Baztertu guztiak', 'Guardar': 'Gorde',
+    'Ordenar por': 'Ordenatu', 'Baratos primero': 'Merkeenak lehenengo', 'De lujo primero': 'Garestienak lehenengo', 'Menos dorm. primero': 'Logela gutxienekoak lehenengo', 'Más dorm. primero': 'Logela gehienekoak lehenengo', 'Pequeños primero': 'Txikienak lehenengo', 'Grandes primero': 'Handienak lehenengo', 'Fotos:': 'Argazkiak:', 'Fotos': 'Argazkiak', 'Con más fotos primero': 'Argazki gehienekoak lehenengo', 'Con menos fotos primero': 'Argazki gutxienekoak lehenengo', 'Zona:': 'Auzoa:', 'Zona': 'Auzoa', 'Zona*': 'Auzoa*', 'Han bajado más': 'Gehien jaitsi direnak', 'Han bajado menos': 'Gutxien jaitsi direnak',
+    'Listado': 'Zerrenda', 'Mapa': 'Mapa', 'Ref': 'Erref.', 'Filtrar resultados': 'Iragazi emaitzak', 'Tipo de obra:': 'Obra mota:', 'Segunda mano': 'Bigarren eskukoa', 'Oportunidad': 'Aukera ona', 'Interesante': 'Interesgarria', 'Urge': 'Presakoa', 'Vendido': 'Salduta', 'Reservado': 'Erreserbatuta', 'Novedad': 'Berria', 'Inversores': 'Inbertitzaileentzat', 'Negociable': 'Negoziagarria',
+    'ALERTA EN TU EMAIL': 'Jaso abisuak posta elektronikoan', 'Recibe en tu email más resultados relacionados con esta búsqueda.': 'Bilaketa honekin bat datozen etxe berriak posta elektronikoz bidaliko dizkizugu.', 'Crear Alerta': 'Sortu abisua',
+    'Imprimir página': 'Inprimatu orria', 'Simulador de Hipotecas': 'Hipoteka-simulagailua', 'Presentación Multimedia': 'Argazki-aurkezpena', 'Certificación energética:': 'Energia-ziurtagiria:', 'Certificación energética': 'Energia-ziurtagiria', 'Certificación energética (consumo):': 'Energia-ziurtagiria (kontsumoa):', 'Certificación energética (emisiones):': 'Energia-ziurtagiria (isuriak):',
+    'Piso': 'Pisua', 'Local comercial': 'Lokala', 'Garaje / Parking': 'Garajea', 'Provincia:': 'Lurraldea:', 'Planta:': 'Solairua:', 'Planta': 'Solairua', 'Exterior:': 'Kanpora begira:', 'Sí': 'Bai', 'No': 'Ez', 'Cocina:': 'Sukaldea:', 'Independiente - Equipada': 'Bereizia, ekipatua', 'Terraza:': 'Terraza:', 'No Acristalada': 'Beirateria gabe', 'Acristalada': 'Beirateriarekin', 'Calentador de agua:': 'Ur-berogailua:', 'Gas natural - Individual': 'Gas naturala, banakakoa', 'Suelo del inmueble:': 'Zorua:', 'Parquet': 'Parketa', 'Puerta blindada:': 'Ate blindatua:', 'Puerta blindada': 'Ate blindatua', 'Armarios empotrados:': 'Horma-armairuak:', 'Doble acristalamiento:': 'Beira bikoitza:', 'ITE aprobada:': 'EIT onartua:', 'Ventanas:': 'Leihoak:', 'Tipo de ventanas:': 'Leiho mota:', 'Oscilobatiente': 'Oszilobatienteak', 'Persianas:': 'Pertsianak:',
+    'Más información': 'Informazio gehiago', 'Si desea más información de este inmueble, complete los datos a continuación.': 'Informazio gehiago nahi baduzu, bete datu hauek eta zurekin jarriko gara harremanetan.', 'Nombre': 'Izena', 'Nombre*': 'Izena*', 'E-mail': 'Posta elektronikoa', 'E-mail*': 'Posta elektronikoa*', 'Email': 'Posta elektronikoa', 'Comentarios': 'Iruzkinak', 'También puede llamarnos al:': 'Nahiago baduzu, deitu:', 'Propiedades similares': 'Antzeko higiezinak',
+    'Introducción de datos': 'Datuak', 'Importe del Inmueble:': 'Higiezinaren prezioa:', 'Importe de Entrada:(si requiere):*': 'Sarrera (hala badagokio):*', 'Valor de su vivienda a cambio:(si requiere):*': 'Trukean emandako etxearen balioa (hala badagokio):*', 'Interés Anual:': 'Urteko interesa:', 'Plazo de Amortización:': 'Epea:', '* Campo requerido': '* Nahitaezko eremua', 'Resultado': 'Emaitza', 'Importe a Financiar:': 'Finantzatu beharrekoa:', 'Cuota mensual:': 'Hileko kuota:', 'Número de Recibos:': 'Ordainagiri kopurua:', 'Total a Pagar:': 'Guztira ordaintzekoa:', 'Calcular': 'Kalkulatu',
+    'Estamos en la calle Genaro Oraá, 6, en Santurtzi. Llámanos al 944 838 066 o escríbenos por WhatsApp al 607 742 247.': 'Santurtzin gaude, Genaro Oraa kaleko 6an. Deitu 944 838 066 telefonora edo idatzi WhatsAppez: 607 742 247.',
+    'Déjanos tus datos y te llamamos. Llevamos más de 30 años en la intermediación inmobiliaria.': 'Utzi zure datuak eta deituko dizugu. 30 urte baino gehiago daramatzagu higiezinen bitartekaritzan.', '¿Qué quieres hacer?': 'Zer egin nahi duzu?', 'Dirección del piso o local': 'Pisuaren edo lokalaren helbidea', '¿Algo más? (opcional)': 'Besterik? (aukerakoa)', 'Quiero que me llaméis': 'Deitu niri',
+    'Si prefieres darnos ya todos los detalles, rellena este formulario. Los campos marcados con * son obligatorios.': 'Xehetasun guztiak orain eman nahi badizkiguzu, bete galdetegi hau. Izartxoa (*) duten eremuak nahitaezkoak dira.',
+    'Sobre nosotros': 'Guri buruz', 'Datos Personales': 'Zure datuak', 'Localización del inmueble': 'Non dagoen', 'Dirección*': 'Helbidea*', 'Número *': 'Zenbakia *', 'Bloque': 'Blokea', 'Puerta': 'Atea', 'Entresuelo': 'Solairuartea', 'Bajo': 'Behea', 'Código postal *': 'Posta-kodea *', 'Calle': 'Kalea', 'Avenida': 'Hiribidea', 'Plaza': 'Plaza', 'Paseo': 'Pasealekua', 'Camino': 'Bidea', 'Carretera': 'Errepidea', 'Barrio': 'Auzoa', 'Parque': 'Parkea', 'Travesía': 'Zeharkalea', 'Grupo': 'Etxe multzoa',
+    'Traspaso': 'Eskualdaketa', 'Alquiler opción a compra': 'Alokairua, erosteko aukerarekin', 'Permuta': 'Trukea', 'Alquiler vacacional': 'Oporretako alokairua', 'Apartamentos': 'Apartamentuak', 'Áticos': 'Atikoak', 'Casas / Chalets': 'Etxeak / Txaletak', 'Casas adosadas': 'Etxe atxikiak', 'Casas de campo': 'Landetxeak', 'Casas de pueblo': 'Herriko etxeak', 'Dúplex': 'Duplexak', 'Edificios': 'Eraikinak', 'Estudios': 'Estudioak', 'Fincas rústicas': 'Landa-finkak', 'Hoteles': 'Hotelak', 'Naves': 'Nabeak', 'Oficinas': 'Bulegoak', 'Parcelas': 'Lurzatiak', 'Solares Urbanos': 'Hiri-orubeak', 'Triplex': 'Triplexak', 'Villas de Lujo': 'Luxuzko etxeak',
+    'Añadir más datos del piso (opcional)': 'Gehitu pisuaren datu gehiago (aukerakoa)', 'Ocultar los datos opcionales': 'Ezkutatu aukerako datuak', 'Año Construcción': 'Eraikitze-urtea', 'Año Reforma': 'Berritze-urtea', 'Terraza': 'Terraza', 'Jardín': 'Lorategia', 'Reformado': 'Berritua', 'Orientación': 'Orientazioa', 'Norte': 'Iparra', 'Noreste': 'Ipar-ekialdea', 'Este': 'Ekialdea', 'Sureste': 'Hego-ekialdea', 'Sur': 'Hegoa', 'Suroeste': 'Hego-mendebaldea', 'Oeste': 'Mendebaldea', 'Noroeste': 'Ipar-mendebaldea', 'Numerado': 'Zenbakiduna', 'No numerado': 'Zenbakirik gabe', 'Fotos (Máximo 1MB cada una, máximo 10 fotos)': 'Argazkiak (gehienez 10, bakoitza 1 MB baino txikiagoa)',
+    'Empieza a escribir 3 letras de Población': 'Idatzi herriaren lehen 3 hizkiak', 'nombre@correo.com': 'izena@posta.eus'
+  };
+  var EN = {
+    'Ir al contenido': 'Skip to content', 'Tu correo electrónico': 'Your e-mail address', 'Elige al menos un criterio para activar la búsqueda.': 'Choose at least one option to start the search.',
+    'Ocultar los datos opcionales': 'Hide optional details', 'Añadir más datos del piso (opcional)': 'Add more details about the property (optional)', 'Rechazar todo': 'Reject all',
+    '¿Vendes o alquilas?': 'Selling or letting?', 'Do you want to sell or rent?': 'Selling or letting?', 'Company info': 'About us', 'Properties': 'Search', 'more': 'View property',
+    'Déjanos tus datos y te llamamos. Llevamos más de 30 años en la intermediación inmobiliaria.': 'Leave us your details and we will call you. We have been in the property business for over 30 years.',
+    '¿Qué quieres hacer?': 'What would you like to do?', 'Vender': 'Sell', 'Alquilar': 'Let', 'Dirección del piso o local': 'Address of the property', '¿Algo más? (opcional)': 'Anything else? (optional)', 'Quiero que me llaméis': 'Call me back',
+    'Si prefieres darnos ya todos los detalles, rellena este formulario. Los campos marcados con * son obligatorios.': 'If you would rather give us all the details now, fill in this form. Fields marked with * are required.',
+    'Indique la referencia': 'Enter the reference number', 'Indique el tipo de operación': 'Choose sale or rent', 'Indique el tipo de inmueble': 'Choose a type of property', 'Seleccione al menos 1 población': 'Choose at least one town', 'Indique el número de dormitorios': 'Choose the number of bedrooms', 'España': 'Spain'
+  };
+  var SON = { 'Pisos': 'Pisuak', 'Trasteros': 'Trastelekuak', 'Locales comerciales': 'Lokalak', 'Garajes / Parkings': 'Garajeak', 'Piso': 'Pisua', 'Trastero': 'Trastelekua', 'Local comercial': 'Lokala', 'Garaje / Parking': 'Garajea' };
+  var EN_INGLES = /^\/gb(\/|$)/.test(location.pathname);
+  function enEuskera() {
+    return !EN_INGLES && (/googtrans\([a-z]+\|eu\)/.test(decodeURIComponent(location.hash)) || /googtrans=\/[a-z]+\/eu/.test(decodeURIComponent(document.cookie)));
+  }
+  function aEuskera(t) {
+    if (Object.prototype.hasOwnProperty.call(EU, t)) return EU[t];
+    var m, z = function (x) { return EU[x] || EU['Zona ' + x] || x; }, en = function (p) { return p === 'Santurtzi' ? 'Santurtzin' : p === 'Portugalete' ? 'Portugaleten' : p; };
+    if ((m = t.match(/^Mostrando (\d+) a (\d+) de (\d+)$/))) return m[3] + ' emaitzatik ' + m[1] + '-' + m[2];
+    if ((m = t.match(/^>=\s*(\d+)\s*Habitaciones$/))) return m[1] + ' logela edo gehiago';
+    if ((m = t.match(/^(\d+) años$/))) return m[1] + ' urte';
+    if ((m = t.match(/^Precio: ([\d.]+)\s*€$/))) return 'Prezioa: ' + m[1] + ' €';
+    if ((m = t.match(/^(.+) en (venta|alquiler) en (Zona .+) \((\w+)\)$/)) && SON[m[1]]) return SON[m[1]] + ' ' + (m[2] === 'venta' ? 'salgai' : 'alokairuan') + ': ' + z(m[3]) + ' (' + m[4] + ')';
+    if ((m = t.match(/^(.+) en (venta|alquiler) en (\w+)$/)) && SON[m[1]]) return SON[m[1]] + ' ' + (m[2] === 'venta' ? 'salgai' : 'alokairuan') + ' ' + en(m[3]);
+    if ((m = t.match(/^(.+) en (Santurtzi|Portugalete)$/)) && SON[m[1]]) return SON[m[1]] + ' ' + en(m[2]);
+    if ((m = t.match(/^(.+) en (Santurtzi|Portugalete), (.+), (venta|alquiler)$/)) && SON[m[1]]) return SON[m[1]] + ' ' + en(m[2]) + ', ' + z(m[3]) + ', ' + (m[4] === 'venta' ? 'salgai' : 'alokairuan');
+    return null;
+  }
+  function idiomas() {
+    // Desde la versión inglesa, el euskera se pedía traduciendo del inglés
+    if (EN_INGLES) {
+      var es = document.querySelector('link[hreflang="es"]');
+      var base = es ? new URL(es.href, location.href).pathname : location.pathname.replace(/^\/gb/, '') || '/';
+      document.querySelectorAll('#idiomas a').forEach(function (a) {
+        if (/googtrans/.test(a.getAttribute('href') || '')) a.setAttribute('href', base + '#googtrans(es|eu)');
+      });
+      document.querySelectorAll('a[href="/contact/#vender"]').forEach(function (a) { a.setAttribute('href', '/gb/contact/#vender'); });
+    }
+    var eu = enEuskera();
+    if (!eu && !EN_INGLES) return;
+    var tr = eu ? aEuskera : function (t) { return Object.prototype.hasOwnProperty.call(EN, t) ? EN[t] : null; };
+    var YA = {}; if (eu) Object.keys(EU).forEach(function (k) { YA[EU[k]] = 1; });   // textos ya en euskera que Inmoweb copia a otro sitio
+    var fija = function (e) { if (eu) { e.setAttribute('translate', 'no'); e.classList.add('notranslate'); e.setAttribute('lang', 'eu'); } };
+    var nodo = function (n) {
+      var p = n.parentElement;
+      if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.getAttribute('lang') === 'eu') return;
+      var t = n.textContent.replace(/\s+/g, ' ').trim(), v = t && tr(t);
+      if (!v) { if (eu && YA[t] && p.children.length === 0) fija(p); return; }
+      var nuevo = n.textContent.replace(/^(\s*)[\s\S]*?(\s*)$/, '$1') + v + (/\s$/.test(n.textContent) ? ' ' : '');
+      if (!eu || p.tagName === 'OPTION' || (p.children.length === 0 && p.childNodes.length === 1)) { n.textContent = nuevo; fija(p); return; }
+      var s = document.createElement('span'); s.textContent = nuevo; fija(s); p.replaceChild(s, n);
+    };
+    var pasa = function (raiz) {
+      if (raiz.nodeType === 3) return nodo(raiz);
+      if (raiz.nodeType !== 1) return;
+      var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), l = [], n;
+      while ((n = w.nextNode())) l.push(n);
+      l.forEach(nodo);
+      [raiz].concat([].slice.call(raiz.querySelectorAll('[placeholder],[aria-label],[data-noprice],[data-pricefrom]'))).forEach(function (e) {
+        ['placeholder', 'aria-label', 'data-noprice'].forEach(function (k) { var v = e.getAttribute && e.getAttribute(k), x = v && tr(v.trim()); if (x) e.setAttribute(k, x); });
+        if (eu && e.getAttribute && e.getAttribute('data-pricefrom') === 'Precio hasta') e.setAttribute('data-pricefrom', 'Gehienez');
+      });
+    };
+    var emp = eu && /^\/aboutus\/?$/.test(location.pathname) && document.querySelector('#seccionInterna .texto, #content .texto');
+    if (emp) {
+      var ps = emp.querySelectorAll('p'), tx = ['Santurtziko higiezinekin egiten dugu lan: etxebizitzak, lokalak, garajeak, trastelekuak eta solairuarteak saldu eta alokatzen ditugu.', '30 urte baino gehiago daramatzagu lanean, eta horrek ondo ezagutarazi digu herriko merkatua. Lan txukuna eta zerbitzu ona: hori da gure konpromisoa.', 'Bezero bakoitzak bere beharrak ditu, eta horietara egokitzen gara.'];
+      var conTexto = [].filter.call(ps, function (x) { return x.textContent.trim() && !x.querySelector('img'); });
+      if (conTexto.length === 3) conTexto.forEach(function (x, i) { x.textContent = tx[i]; fija(x); });
+    }
+    pasa(document.body);
+    var h = { '/': 'Higiezinen agentzia Santurtzin | Txitxarra', '/contact/': 'Kontaktua | Txitxarra, Santurtzi', '/aboutus/': 'Enpresa | Txitxarra, Santurtzi' }[location.pathname];
+    if (document.body.classList.contains('txx-vender')) h = eu ? 'Saldu edo alokatu nahi duzu? | Txitxarra, Santurtzi' : 'Selling or letting? | Txitxarra, Santurtzi';
+    else if (!eu) h = null;
+    if (h) document.title = h;
+    new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, pasa); }); }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  /* ------------------------------------------------------------------
      6. AVISO DE COOKIES — botón "Rechazar todo"
      $.gdprcookie lee las etiquetas de los <li> de
      #wxp_cookie_warning_data div.content ul (el último ul).
@@ -563,6 +693,7 @@
     try { vender(); }     catch (e) { console.warn('[txx] vender', e); }
     try { nombres(); }    catch (e) { console.warn('[txx] nombres', e); }
     try { sinTraducir(); } catch (e) { console.warn('[txx] sinTraducir', e); }
+    try { idiomas(); }    catch (e) { console.warn('[txx] idiomas', e); }
     try { canonical(); }  catch (e) { console.warn('[txx] canonical', e); }
   });
   // Los plugins de fotos terminan después: se repasa al cargar
