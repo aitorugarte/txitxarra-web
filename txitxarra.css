@@ -1422,6 +1422,6 @@ html body #buscador #refForm button.btn{ min-height:0 !important; max-height:44p
 html body #navegacion li.promocion figure{ height:110px !important; overflow:hidden !important; margin:0 !important; }
 html body #navegacion li.promocion figure a, html body #navegacion li.promocion figure img{ display:block !important; position:static !important; width:100% !important; height:110px !important; max-height:none !important; margin:0 !important; top:0 !important; transform:none !important; object-fit:cover !important; }
 html body #navegacion li.promocion{ height:auto !important; }
-html body #navegacion li.promocion h3{ background:var(--txx-navy) !important; margin:0 !important; }
+html body #navegacion li.promocion:not(#a#b#c) h3{ background:var(--txx-navy) !important; margin:0 !important; }
 /* Ventanas: nunca más altas que la pantalla (en portátiles se cortaba el título) */
 @media (min-width:1024px){ html body .modal:not(#a#b#c){ max-height:calc(100vh - 24px) !important; min-height:0 !important; } html body .modal form.simulator{ max-height:calc(100vh - 170px) !important; overflow-y:auto !important; } }
