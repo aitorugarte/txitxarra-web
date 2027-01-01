@@ -2,7 +2,7 @@
  *  txitxarra.css — capa de estilos sobre la plantilla estructura_02 / tema_4
  *  Carga:  <link rel="stylesheet" href=".../txitxarra.css?v=1">
  *  No desactiva ninguna hoja de Inmoweb. Gana por especificidad (html body).
- *  v1.1.0 — enero 2027
+ *  v1.1.1 — enero 2027
  * ========================================================================== */
 
 /* ---------------------------------------------------------------- TOKENS */
@@ -1306,3 +1306,5 @@ html body.txx-vender #contacto .datosContacto > form, html body.txx-vender #cont
 html body #seccionInterna .texto a.txx-atajo{ display:inline-flex !important; align-items:center; min-height:50px; margin:14px 0; padding:0 24px !important; border-radius:4px; background:var(--txx-navy) !important; color:#fff !important; font-weight:700; text-decoration:none !important; }
 html body #seccionInterna .texto a.txx-atajo:hover{ background:var(--txx-navy-deep) !important; }
 @media (min-width:768px){ html body #seccionInterna > h2{ padding-left:0 !important; } }
+/* El logo se sube al doble de tamaño para que se vea nítido: aquí se fija su ancho de siempre */
+@media (min-width:768px){ html body #logo a img, html body#home #logo a img{ max-width:327px !important; max-height:61px !important; width:auto !important; height:auto !important; } }
