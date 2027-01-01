@@ -1425,3 +1425,4 @@ html body #navegacion li.promocion{ height:auto !important; }
 html body #navegacion li.promocion:not(#a#b#c) h3{ background:var(--txx-navy) !important; margin:0 !important; }
 /* Ventanas: nunca más altas que la pantalla (en portátiles se cortaba el título) */
 @media (min-width:1024px){ html body .modal:not(#a#b#c){ max-height:calc(100vh - 24px) !important; min-height:0 !important; } html body .modal form.simulator{ max-height:calc(100vh - 170px) !important; overflow-y:auto !important; } }
+html body .modal form{ overflow-x:hidden !important; }
