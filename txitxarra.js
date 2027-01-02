@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.2.3 — enero 2027
+ *  v1.3.0 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -693,6 +693,174 @@
   }
 
   /* ------------------------------------------------------------------
+     5f. ENLACES ÚTILES: teléfono que llama y dirección que abre el mapa
+     ------------------------------------------------------------------ */
+  var MAPA = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Inmobiliaria Txitxarra, Calle Genaro Oraá 6, 48980 Santurtzi');
+  function pulsables() {
+    document.querySelectorAll('.tlf').forEach(function (e) {
+      if (e.querySelector('a') || e.closest('a')) return;
+      var n = e.textContent.replace(/\D/g, '');
+      if (!/^[679]\d{8}$/.test(n)) return;
+      var a = document.createElement('a');
+      a.href = 'tel:+34' + n;
+      while (e.firstChild) a.appendChild(e.firstChild);
+      e.appendChild(a);
+    });
+    var abre = { es: 'Ver en Google Maps', en: 'See on Google Maps', eu: 'Ikusi Google Mapsen' }[idioma()];
+    var envuelve = function (caja, nodos) {
+      var a = document.createElement('a');
+      a.href = MAPA; a.target = '_blank'; a.rel = 'noopener'; a.className = 'txx-mapa'; a.title = abre;
+      caja.insertBefore(a, nodos[0]);
+      nodos.forEach(function (n) { a.appendChild(n); });
+    };
+    var pie = document.querySelector('#datosContactoFooter .direccion > div');
+    if (pie && !pie.querySelector('a')) envuelve(pie, [].slice.call(pie.childNodes));
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), l = [], n;
+    while ((n = w.nextNode())) if (/Genaro Ora/.test(n.textContent) && n.textContent.trim().length < 60) l.push(n);
+    l.forEach(function (t) { if (!t.parentElement.closest('a,script,style,option,title')) envuelve(t.parentElement, [t]); });
+  }
+
+  /* ------------------------------------------------------------------
+     5g. UN H1 POR PÁGINA
+     La empresa, Contacto, Vendes o alquilas y los legales solo traían H2.
+     ------------------------------------------------------------------ */
+  function titulares() {
+    if (document.querySelector('h1')) return;
+    var h = document.querySelector('#seccionInterna > h2, #contacto > h2, #content article > h2');
+    if (!h) return;
+    var n = document.createElement('h1');
+    n.className = (h.className + ' txx-h1').trim();
+    while (h.firstChild) n.appendChild(h.firstChild);
+    h.parentNode.replaceChild(n, h);
+  }
+
+  /* ------------------------------------------------------------------
+     5h. COMPRAR Y ALQUILAR CON LA MISMA ESTRUCTURA, Y MENÚ «POR ZONAS»
+     Los enlaces salen del menú de Inmoweb: si entra un tipo o una zona
+     nueva, aparece sola. Las direcciones son las limpias (…-24-1-03534.html),
+     que son las que llevan su propia canónica.
+     ------------------------------------------------------------------ */
+  function idioma() { return EN_INGLES ? 'en' : enEuskera() ? 'eu' : 'es'; }
+  var TIPOS = {
+    24: { es: 'Pisos', en: 'Flats', eu: 'Pisuak' }, 10: { es: 'Locales', en: 'Commercial premises', eu: 'Lokalak' },
+    11: { es: 'Garajes', en: 'Garages', eu: 'Garajeak' }, 12: { es: 'Trasteros', en: 'Storage rooms', eu: 'Trastelekuak' }
+  };
+  var ORDEN = ['24', '10', '11', '12'];
+  var TODO = {
+    es: { 1: '/inmuebles-en-venta-en-santurtzi-0-1-03534.html', 2: '/inmuebles-en-alquiler-en-santurtzi-0-2-03534.html' },
+    en: { 1: '/gb/properties-for-sale-in-santurtzi-0-1-03534.html', 2: '/gb/properties-for-rent-in-santurtzi-0-2-03534.html' }
+  };
+  TODO.eu = TODO.es;
+  var RUTA = /-(\d+)-([12])(?:-(0\d+)(?:-(\d+)-[^\/]*)?)?\.html$/;
+  // Lee el menú de Inmoweb: { 1: [{ tipo, url, nombre, zonas: [{ nombre, url }] }], 2: […] }
+  function catalogo() {
+    var g = idioma(), r = { 1: [], 2: [] }, por = {};
+    document.querySelectorAll('#operationList a[href$=".html"]').forEach(function (a) {
+      var ruta = new URL(a.href, location.href).pathname, m = ruta.match(RUTA);
+      if (!m) return;
+      var k = m[2] + '-' + m[1], t = por[k];
+      if (!t) {
+        t = por[k] = { tipo: m[1], nombre: (TIPOS[m[1]] || {})[g] || a.textContent.trim(), url: ruta, zonas: [] };
+        r[m[2]].push(t);
+      }
+      if (!m[3]) { t.general = ruta; return; }
+      if (m[3] === '03534') t.url = (t.general || ruta).replace(/-(\d+)-([12])\.html$/, (g === 'en' ? '-in' : '-en') + '-santurtzi-$1-$2-03534.html');
+      if (m[3] === '03534' && !m[4]) return;
+      var x = a.textContent.replace(/\s+/g, ' ').trim(), z = x.match(/Zona (.+?) ?\(/), nom = z ? z[1].replace(/\/ /, ' / ') : x.replace(/^.* (?:en|in) /, '');
+      if (g === 'eu' && z) nom = EU['Zona ' + z[1]] || nom;
+      t.zonas.push({ nombre: nom, url: ruta });
+    });
+    [1, 2].forEach(function (o) {
+      r[o].sort(function (a, b) { return (ORDEN.indexOf(a.tipo) + 9) % 9 - (ORDEN.indexOf(b.tipo) + 9) % 9; });
+      r[o].forEach(function (t) { t.zonas.sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); }); });
+    });
+    return r;
+  }
+  function crea(et, clase, texto, url) {
+    var e = document.createElement(et);
+    if (clase) e.className = clase;
+    if (texto) e.textContent = texto;
+    if (url) e.setAttribute('href', url);
+    return e;
+  }
+  function fijaEu(e) { if (idioma() === 'eu') { e.setAttribute('translate', 'no'); e.setAttribute('lang', 'eu'); e.classList.add('notranslate'); } }
+
+  function zonas(cat) {
+    var nl = document.getElementById('navLinks'), ol = document.getElementById('operationList'), nav = document.querySelector('#navegacion nav');
+    if (!nl || !ol || !nav || !(cat[1].length + cat[2].length)) return;
+    var T = { es: ['Por zonas', 'En venta', 'En alquiler', 'Ver todo en venta', 'Ver todo en alquiler'], en: ['By area', 'For sale', 'For rent', 'See everything for sale', 'See everything for rent'], eu: ['Auzoka', 'Salgai', 'Alokairuan', 'Ikusi salgai dagoen guztia', 'Ikusi alokairuan dagoen guztia'] }[idioma()];
+    var panel = crea('div', 'txx-zonas'), li = crea('li', 'txx-zonas-li'), b = crea('button', 'txx-zonas-b', T[0]);
+    panel.id = 'txx-zonas'; b.type = 'button';
+    b.setAttribute('aria-controls', 'txx-zonas'); b.setAttribute('aria-expanded', 'false');
+    [1, 2].forEach(function (o) {
+      if (!cat[o].length) return;
+      var s = crea('div', 'txx-zonas-op'), cab = crea('div', 'txx-zonas-cab'), cols = crea('div', 'txx-zonas-cols');
+      cab.appendChild(crea('p', '', T[o])); cab.appendChild(crea('a', '', T[o + 2], TODO[idioma()][o]));
+      cat[o].forEach(function (t) {
+        var c = crea('div', 'txx-zonas-col'), u = crea('div', 'txx-zonas-lista');
+        c.appendChild(crea('a', 'txx-zonas-tipo', t.nombre, t.url));
+        t.zonas.forEach(function (z) { u.appendChild(crea('a', '', z.nombre, z.url)); });
+        c.appendChild(u); cols.appendChild(c);
+      });
+      s.appendChild(cab); s.appendChild(cols); panel.appendChild(s);
+    });
+    fijaEu(panel); fijaEu(b);
+    li.appendChild(b);
+    var des = nl.children[2] && nl.children[2].nextSibling;
+    nl.insertBefore(li, des || null);
+    ol.classList.add('txx-oculta');
+    var movil = window.matchMedia('(max-width:767px)');
+    var sitio = function () { (movil.matches ? li : nav).appendChild(panel); };
+    var pon = function (v) { panel.classList.toggle('txx-abierto', v); li.classList.toggle('txx-abierto', v); b.setAttribute('aria-expanded', String(v)); };
+    sitio();
+    if (movil.addEventListener) movil.addEventListener('change', function () { pon(false); sitio(); });
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); pon(!panel.classList.contains('txx-abierto')); });
+    document.addEventListener('click', function (e) { if (!panel.contains(e.target) && !li.contains(e.target)) pon(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('txx-abierto')) { pon(false); b.focus(); } });
+  }
+
+  function listados(cat) {
+    var h1 = document.querySelector('.headerPage h1');
+    if (!h1) return;
+    var g = idioma(), q = new URLSearchParams(location.search), m = location.pathname.match(RUTA);
+    var op = m ? m[2] : q.get('id_tipo_operacion'), tipo = m ? m[1] : '0', limpia = !!m;
+    if (op !== '1' && op !== '2') return;
+    if (!m) { limpia = true; q.forEach(function (v, k) { if (v && !/^(id_tipo_operacion|od|modo|p|pag|page|glan)$/.test(k)) limpia = false; }); }
+    // Pestañas de tipo: las mismas en Comprar y en Alquilar
+    var nav = crea('nav', 'txx-tipos');
+    nav.setAttribute('aria-label', { es: 'Tipo de inmueble', en: 'Type of property', eu: 'Higiezin mota' }[g]);
+    var pest = function (nom, url, on) { var a = crea('a', on ? 'txx-activa' : '', nom, url); if (on) a.setAttribute('aria-current', 'page'); nav.appendChild(a); };
+    pest({ es: 'Todo', en: 'All', eu: 'Guztiak' }[g], TODO[g][op], limpia && tipo === '0');
+    cat[op].forEach(function (t) { pest(t.nombre, t.url, limpia && tipo === t.tipo); });
+    cat[op].forEach(function (t) {
+      t.zonas.forEach(function (z) {
+        var f = z.url.match(RUTA);
+        if (f[3] !== '03534') pest({ es: t.nombre + ' en ', en: t.nombre + ' in ', eu: t.nombre + ': ' }[g] + z.nombre, z.url, m && m[3] === f[3]);
+      });
+    });
+    var act = nav.querySelectorAll('.txx-activa');
+    if (act.length > 1) { act[0].classList.remove('txx-activa'); act[0].removeAttribute('aria-current'); }
+    fijaEu(nav);
+    var cab = h1.closest('.headerPage');
+    cab.appendChild(nav);
+    document.body.classList.add('txx-listado');
+    if (!limpia) return;
+    // Titular, título y descripción con lo que la gente busca
+    var ori = h1.textContent.replace(/\s+/g, ' ').trim(), t = ori, todo = tipo === '0';
+    if (todo) t = {
+      es: { 1: 'Pisos, locales y garajes en venta en Santurtzi', 2: 'Pisos y locales en alquiler en Santurtzi' },
+      en: { 1: 'Flats, premises and garages for sale in Santurtzi', 2: 'Flats and premises for rent in Santurtzi' },
+      eu: { 1: 'Santurtziko pisuak, lokalak eta garajeak salgai', 2: 'Santurtziko pisuak eta lokalak alokairuan' }
+    }[g][op];
+    else if (g === 'eu') t = aEuskera(ori) || ori;
+    else t = ori.replace('Garajes / Parkings', 'Garajes').replace(/Zona Centro \(Santurtzi\)/, g === 'en' ? 'central Santurtzi' : 'el centro de Santurtzi').replace(/Zona (.+?) ?\((.+)\)/, '$1, $2').replace(/\/ /g, ' / ');
+    h1.textContent = t; fijaEu(h1);
+    document.title = t + ' | Inmobiliaria Txitxarra';
+    var d = document.querySelector('meta[name="description"]');
+    if (d && g !== 'eu') d.setAttribute('content', t + (g === 'en' ? '. Photos, prices and floor area. Inmobiliaria Txitxarra, estate agents at Calle Genaro Oraá 6. Tel. 944 838 066.' : '. Fotos, precio y metros de cada uno. Inmobiliaria Txitxarra, en la calle Genaro Oraá, 6. Tel. 944 838 066.'));
+  }
+
+  /* ------------------------------------------------------------------
      6. AVISO DE COOKIES — botón "Rechazar todo"
      $.gdprcookie lee las etiquetas de los <li> de
      #wxp_cookie_warning_data div.content ul (el último ul).
@@ -723,6 +891,9 @@
     try { menus(); }      catch (e) { console.warn('[txx] menus', e); }
     try { enlaces(); }    catch (e) { console.warn('[txx] enlaces', e); }
     try { vender(); }     catch (e) { console.warn('[txx] vender', e); }
+    try { titulares(); }  catch (e) { console.warn('[txx] titulares', e); }
+    try { pulsables(); }  catch (e) { console.warn('[txx] pulsables', e); }
+    try { var cat = catalogo(); zonas(cat); listados(cat); } catch (e) { console.warn('[txx] zonas', e); }
     try { nombres(); }    catch (e) { console.warn('[txx] nombres', e); }
     try { sinTraducir(); } catch (e) { console.warn('[txx] sinTraducir', e); }
     try { idiomas(); }    catch (e) { console.warn('[txx] idiomas', e); }

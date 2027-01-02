@@ -1130,7 +1130,7 @@ html body .globalSelector:focus-visible, html body .globalSelector li:focus-visi
   html body #content form button{ font-size:16px !important; min-height:48px !important; }
   html body .numeroRef, html body span.etiqueta{ font-size:13px !important; }
   /* titulares sin el hueco de 50px heredado */
-  html body #content .headerPage h1, html body #seccionInterna h2, html body .contacto h2{ margin:16px 0 16px !important; padding-left:0 !important; font-size:28px !important; }
+  html body #content .headerPage h1, html body #seccionInterna h2, html body .contacto h2, html body #content h1.txx-h1{ margin:16px 0 16px !important; padding-left:0 !important; font-size:28px !important; }
   html body #contacto{ padding-top:26px !important; }
   html body #content #contacto h2{ margin:0 0 16px !important; padding-left:0 !important; font-size:28px !important; }
   /* dirección del formulario: una columna en vez de cinco mini campos */
@@ -1442,3 +1442,95 @@ html body .ui-slider .ui-slider-handle::after{ content:""; position:absolute; in
 @media (max-width:359px){ html body#home #slider #slideshow .nivo-caption h3{ font-size:27px !important; } html body#home #slider #slideshow .nivo-caption p{ font-size:16px !important; line-height:1.4 !important; } }
 /* La barra del traductor de Google (40px) tapaba lo que va fijo arriba */
 html.translated-ltr body #fichaScroll, html.translated-ltr body #navegacion.fixed{ top:39px !important; }
+
+/* ============================================ v1.3.0 — CABECERA EN MÓVIL: logo a la izquierda, menú a la derecha */
+@media (max-width:767px){
+  html body #navegacion #navHeader, html body #navegacion nav{ height:66px !important; }
+  html body #logo{ left:0 !important; right:auto !important; width:calc(100% - 170px) !important; max-width:200px; justify-content:flex-start !important; }
+  html body #logo a img, html body#home #logo a img{ margin-left:-12px !important; max-width:100% !important; }
+  html body #navegacion #navHeader #navToggle{ position:absolute !important; top:5px !important; right:5px !important; left:auto !important; }
+  html body #navegacion #navHeader #searchToggle{ position:absolute !important; top:5px !important; right:114px !important; left:auto !important; }
+  html body #navegacion ul#idiomas{ position:absolute !important; right:49px !important; left:auto !important; margin:8px 0 0 !important; }
+}
+/* ============================================ v1.3.0 — MENÚ POR ZONAS */
+html body #operationList.txx-oculta{ display:none !important; }
+html body #navegacion li.txx-zonas-li{ cursor:pointer; }
+html body #navegacion button.txx-zonas-b{
+  background:transparent; border:0; color:var(--txx-white); cursor:pointer; font:700 16px/1.2 var(--txx-sans);
+}
+html body #navegacion button.txx-zonas-b:after{
+  content:""; display:inline-block; width:6px; height:6px; margin:0 0 3px 9px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform .15s;
+}
+html body #navegacion li.txx-abierto button.txx-zonas-b:after{ transform:rotate(-135deg); margin-bottom:-1px; }
+html body #navegacion button.txx-zonas-b:focus-visible{ outline:3px solid var(--txx-white); outline-offset:-4px; }
+html body .txx-zonas{ display:none; }
+html body .txx-zonas.txx-abierto{ display:block; }
+html body #navegacion .txx-zonas.txx-zonas.txx-zonas a{
+  display:block !important; float:none !important; width:auto !important; height:auto !important; margin:0 !important; background:none !important;
+  color:var(--txx-ink) !important; font:400 15px/1.35 var(--txx-sans) !important; letter-spacing:0 !important; text-decoration:none; white-space:normal; text-transform:none;
+}
+html body #navegacion .txx-zonas.txx-zonas.txx-zonas a:hover, html body #navegacion .txx-zonas.txx-zonas.txx-zonas a:focus-visible{ text-decoration:underline !important; color:var(--txx-navy) !important; }
+html body #navegacion .txx-zonas.txx-zonas.txx-zonas a.txx-zonas-tipo{ font-weight:700 !important; font-size:16px !important; color:var(--txx-navy) !important; }
+html body #navegacion .txx-zonas-cab p{ margin:0; font:600 20px/1.2 var(--txx-display); color:var(--txx-ink); }
+html body #navegacion .txx-zonas.txx-zonas.txx-zonas .txx-zonas-cab a{ text-decoration:underline !important; text-underline-offset:3px; font-weight:700 !important; color:var(--txx-navy) !important; }
+@media (min-width:768px){
+  html body #navegacion li.txx-zonas-li{ float:left; }
+  html body #navegacion button.txx-zonas-b{ height:60px; padding:0 18px; white-space:nowrap; }
+  html body #navegacion li.txx-zonas-li:hover, html body #navegacion li.txx-zonas-li.txx-abierto{ background:rgba(255,255,255,.14); }
+  html body #navegacion .txx-zonas.txx-abierto{
+    display:grid; grid-template-columns:2fr 1fr; gap:0; position:absolute; top:100%; left:18px; right:18px; z-index:99999;
+    background:var(--txx-white); border-radius:0 0 4px 4px; box-shadow:0 18px 40px rgba(11,33,56,.22); padding:26px 0; max-height:calc(100vh - 170px); overflow:auto;
+  }
+  html body .txx-zonas-op{ padding:0 28px; }
+  html body .txx-zonas-op + .txx-zonas-op{ border-left:1px solid var(--txx-line); }
+  html body .txx-zonas-cab{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 20px; margin-bottom:18px; }
+  html body .txx-zonas-cols{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  html body .txx-zonas-op + .txx-zonas-op .txx-zonas-cols{ grid-template-columns:repeat(2,1fr); }
+  html body #navegacion .txx-zonas.txx-zonas.txx-zonas a.txx-zonas-tipo{ padding:0 0 6px !important; }
+  html body #navegacion .txx-zonas.txx-zonas.txx-zonas .txx-zonas-lista a{ padding:5px 0 !important; }
+  html body #navegacion .txx-zonas.txx-zonas.txx-zonas .txx-zonas-cab a{ padding:0 !important; }
+}
+@media (min-width:768px) and (max-width:1023px){
+  html body #navegacion button.txx-zonas-b{ font-size:14px; padding:0 9px; }
+  html body #navegacion .txx-zonas.txx-abierto{ grid-template-columns:1fr; gap:22px; }
+  html body .txx-zonas-op + .txx-zonas-op{ border-left:0; border-top:1px solid var(--txx-line); padding-top:22px; }
+  html body .txx-zonas-op + .txx-zonas-op .txx-zonas-cols{ grid-template-columns:repeat(4,1fr); }
+}
+@media (max-width:767px){
+  html body #navegacion button.txx-zonas-b{ display:flex; align-items:center; justify-content:space-between; width:100%; min-height:50px; padding:0 14px 0 10px; text-align:left; }
+  html body #navegacion .txx-zonas.txx-abierto{ background:var(--txx-white); padding:18px 16px 6px; margin:0 0 12px; border-radius:4px; }
+  html body .txx-zonas-cab{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 14px; }
+  html body #navegacion .txx-zonas.txx-zonas.txx-zonas .txx-zonas-cab a{ padding:12px 0 !important; }
+  html body .txx-zonas-col{ padding:2px 0 14px; }
+  html body #navegacion .txx-zonas.txx-zonas.txx-zonas a.txx-zonas-tipo{ padding:10px 0 !important; }
+  html body .txx-zonas-lista{ display:flex; flex-wrap:wrap; gap:8px; }
+  html body #navegacion .txx-zonas.txx-zonas.txx-zonas .txx-zonas-lista a{ padding:10px 12px !important; border:1px solid var(--txx-line) !important; border-radius:4px; }
+  html body .txx-zonas-op + .txx-zonas-op{ border-top:1px solid var(--txx-line); padding-top:10px; }
+  html body #navegacion #navLinks{ max-height:calc(100vh - 66px); overflow-y:auto; overscroll-behavior:contain; }
+}
+/* ============================================ v1.3.0 — PESTAÑAS DE COMPRAR Y ALQUILAR */
+html body.txx-listado .breadcrumbs{ display:none !important; }
+html body nav.txx-tipos{ display:flex !important; flex-wrap:wrap; gap:8px; margin:18px 0 6px !important; position:static !important; width:auto !important; clear:both; box-sizing:border-box; }
+html body nav.txx-tipos a{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 18px; box-sizing:border-box; border:1px solid var(--txx-navy); border-radius:4px;
+  color:var(--txx-navy); background:var(--txx-white); font:700 16px/1.2 var(--txx-sans); text-decoration:none; white-space:nowrap;
+}
+html body nav.txx-tipos a:hover{ background:#eaf1f8; }
+html body nav.txx-tipos a.txx-activa, html body nav.txx-tipos a.txx-activa:hover{ background:var(--txx-navy); color:var(--txx-white) !important; }
+@media (max-width:767px){ html body nav.txx-tipos{ margin-bottom:20px !important; } html body nav.txx-tipos a{ padding:0 14px; } }
+
+/* ============================================ v1.3.0 — TELÉFONO Y DIRECCIÓN PULSABLES */
+html body .tlf > a[href^="tel:+34"]{ color:var(--txx-navy) !important; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; }
+html body a.txx-mapa{ color:inherit !important; text-decoration:underline !important; text-underline-offset:3px; }
+html body footer a.txx-mapa{ display:inline-block !important; }
+/* ============================================ v1.3.0 — AVISOS LEGALES */
+html body .texto > ol{ list-style:none; margin:0; padding:0; }
+html body .texto > ol > li{ margin:0 0 18px; }
+html body .texto > ol > li > b{ font-weight:400; }
+html body .texto > ol > li > b > b:first-child{ display:block; margin:26px 0 8px; font:600 20px/1.3 var(--txx-display); color:var(--txx-ink); }
+html body #seccionInterna .texto{ max-width:760px; }
+/* ============================================ v1.3.0 — PRECIO DEL BUSCADOR: rótulo normal, sin globo que se partía en dos líneas */
+html body #buscador #precio .priceDesc{ display:inline-block !important; white-space:nowrap !important; border:0 !important; background:none !important; box-shadow:none !important; padding:0 !important; }
+html body #buscador #precio .priceDesc:before, html body #buscador #precio .priceDesc:after, html body #buscador #precio label:before, html body #buscador #precio label:after{ display:none !important; }
+@media (min-width:768px){ html body #buscador #precio label{ position:relative; top:-18px; } }
+html body .headerPage nav.txx-tipos{ height:auto !important; float:none !important; }
