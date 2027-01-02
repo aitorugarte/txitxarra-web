@@ -1671,3 +1671,9 @@ html body.txx-ficha #detalle #ficha > .colIzq, html body.txx-ficha #detalle #fic
   html body header:has(#navegacion.fixed) #logo{ position:fixed !important; top:0 !important; }
   html.translated-ltr body header:has(#navegacion.fixed) #logo{ top:39px !important; }
 }
+/* ============================================ v1.5.2 — SIN SALTOS AL CARGAR */
+/* El contenido se enseña ya recolocado (la clase la pone y la quita txitxarra.js) */
+html.txx-espera body #content{ visibility:hidden; }
+/* Hueco del visor de fotos antes de que arranque: 4:3, y la tira de miniaturas en pantallas anchas */
+html body #ficha .fotorama:not(:has(.fotorama__wrap)){ display:block !important; aspect-ratio:4/3; overflow:hidden; }
+@media (min-width:768px){ html body #ficha .fotorama:not(:has(.fotorama__wrap)){ margin-bottom:104px !important; } }

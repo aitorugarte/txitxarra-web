@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.5.0 — enero 2027
+ *  v1.5.2 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -1115,29 +1115,41 @@
   });
   stopCookies.observe(document.documentElement, { childList: true, subtree: true });
 
+  /* Lo que cambia la disposición se hace en cuanto existe el pie, sin esperar
+     a los scripts de Inmoweb: si no, la página se ve primero sin recolocar y
+     da un salto. Si el observador no llega a tiempo, lo hace ready(). */
+  var cat = { 1: [], 2: [] }, hecho = false;
+  function paso(n, fn) { try { fn(); } catch (e) { console.warn('[txx] ' + n, e); } }
+  function enseña() { document.documentElement.classList.remove('txx-espera'); }
+  function disposicion() {
+    if (hecho) return;
+    hecho = true;
+    paso('images', images); paso('a11y', a11y); paso('vacios', vacios); paso('jsonld', jsonld);
+    paso('captacion', captacion); paso('enlaces', enlaces); paso('vender', vender);
+    paso('titulares', titulares); paso('pulsables', pulsables);
+    paso('zonas', function () { cat = catalogo(); zonas(cat); listados(cat); });
+    paso('ficha', ficha); paso('whatsapp', whatsapp);
+    enseña();
+  }
+  var pie = new MutationObserver(function () {
+    var f = document.querySelector('footer');
+    if (!f || !(f.nextElementSibling || document.readyState !== 'loading')) return;
+    pie.disconnect();
+    disposicion();
+  });
+  if (document.readyState === 'loading') {
+    document.documentElement.classList.add('txx-espera');
+    setTimeout(enseña, 3000);   // pase lo que pase, la página se ve
+    pie.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   ready(function () {
-    try { images(); }     catch (e) { console.warn('[txx] images', e); }
-    try { a11y(); }       catch (e) { console.warn('[txx] a11y', e); }
-    try { vacios(); }     catch (e) { console.warn('[txx] vacios', e); }
-    try { jsonld(); }     catch (e) { console.warn('[txx] jsonld', e); }
-    try { captacion(); }  catch (e) { console.warn('[txx] captacion', e); }
-    try { menus(); }      catch (e) { console.warn('[txx] menus', e); }
-    try { enlaces(); }    catch (e) { console.warn('[txx] enlaces', e); }
-    try { vender(); }     catch (e) { console.warn('[txx] vender', e); }
-    try { titulares(); }  catch (e) { console.warn('[txx] titulares', e); }
-    try { pulsables(); }  catch (e) { console.warn('[txx] pulsables', e); }
-    var cat = { 1: [], 2: [] };
-    try { cat = catalogo(); zonas(cat); listados(cat); } catch (e) { console.warn('[txx] zonas', e); }
-    try { ficha(); }      catch (e) { console.warn('[txx] ficha', e); }
-    try { whatsapp(); }   catch (e) { console.warn('[txx] whatsapp', e); }
-    try { portada(); }    catch (e) { console.warn('[txx] portada', e); }
-    try { error404(cat); } catch (e) { console.warn('[txx] error404', e); }
-    try { filtros(); }    catch (e) { console.warn('[txx] filtros', e); }
-    try { medicion(); }   catch (e) { console.warn('[txx] medicion', e); }
-    try { nombres(); }    catch (e) { console.warn('[txx] nombres', e); }
-    try { sinTraducir(); } catch (e) { console.warn('[txx] sinTraducir', e); }
-    try { idiomas(); }    catch (e) { console.warn('[txx] idiomas', e); }
-    try { canonical(); }  catch (e) { console.warn('[txx] canonical', e); }
+    pie.disconnect();
+    disposicion();
+    paso('menus', menus);
+    paso('portada', portada); paso('error404', function () { error404(cat); });
+    paso('filtros', filtros); paso('medicion', medicion); paso('nombres', nombres);
+    paso('sinTraducir', sinTraducir); paso('idiomas', idiomas); paso('canonical', canonical);
   });
   // Los plugins de fotos terminan después: se repasa al cargar
   window.addEventListener('load', function () {
