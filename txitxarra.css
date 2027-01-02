@@ -1591,3 +1591,4 @@ html body .txx-emp-fotos img:first-child{ grid-column:1 / -1; }
 }
 @media (max-width:767px){ html body .txx-emp .txx-emp-botones a{ flex:1 1 100%; } html body .txx-emp .txx-emp-foto{ margin-top:28px; } }
 @media (max-width:767px){ html body #content h1.txx-h1{ line-height:1.25 !important; } }
+@media (max-width:767px){ html body#home #abreBuscadorAvanzado{ margin-left:20px !important; } }
