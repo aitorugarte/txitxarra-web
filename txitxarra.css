@@ -132,7 +132,7 @@ html body article#mainText h2:after{
 /* Inmoweb pinta un bloque de color en h2:before — lo apagamos */
 html body h2:before{ display:none !important; }
 
-html body p{ max-width:70ch; }
+html body p{ max-width:78ch; }
 
 /* ======================================================= 3. FOCO VISIBLE */
 html body a:focus-visible,
@@ -1592,3 +1592,77 @@ html body .txx-emp-fotos img:first-child{ grid-column:1 / -1; }
 @media (max-width:767px){ html body .txx-emp .txx-emp-botones a{ flex:1 1 100%; } html body .txx-emp .txx-emp-foto{ margin-top:28px; } }
 @media (max-width:767px){ html body #content h1.txx-h1{ line-height:1.25 !important; } }
 @media (max-width:767px){ html body#home #abreBuscadorAvanzado{ margin-left:20px !important; } }
+
+/* ============================================ v1.5.0 — FICHA */
+html body .txx-oculta{ display:none !important; }
+html body.txx-ficha #detalle{ display:block !important; width:auto !important; max-width:1220px !important; margin-left:auto !important; margin-right:auto !important; box-sizing:border-box; }
+html body.txx-ficha #detalle #ficha{ display:grid !important; grid-template-columns:minmax(0,1fr); gap:20px; width:100% !important; }
+html body.txx-ficha #detalle #ficha > *{ float:none !important; width:auto !important; min-width:0; margin:0 !important; }
+html body.txx-ficha #detalle #ficha > .header{ display:block !important; height:auto !important; padding:20px !important; background:var(--txx-white) !important; box-sizing:border-box; }
+html body.txx-ficha #ficha .header > img, html body.txx-ficha #ficha .caracteristicasPrincipales{ display:none !important; }
+html body.txx-ficha .actionBar:not(#a#b#c), html body.txx-ficha #descripcionFicha{ display:none !important; }
+html body.txx-ficha #descripcionFicha2{ display:block !important; }
+html body.txx-ficha #ficha .headerTitulo{ display:flex !important; flex-direction:column; gap:10px; width:100% !important; padding:0 !important; margin:0 !important; }
+html body.txx-ficha #ficha .headerTitulo > div{ float:none !important; width:auto !important; position:static !important; text-align:left !important; margin:0 !important; padding:0 !important; }
+html body.txx-ficha #ficha .headerTitulo h1{ margin:0 0 6px !important; text-align:left !important; }
+html body.txx-ficha #ficha .headerTitulo p{ margin:0 !important; text-align:left !important; }
+html body.txx-ficha #detalle #ficha .header .headerTitulo .headerRight .precio{ font-size:30px !important; line-height:1.1 !important; text-align:left !important; }
+html body .txx-clave{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 12px; list-style:none; margin:18px 0 0 !important; padding:18px 0 0 !important; border-top:1px solid var(--txx-line); }
+html body .txx-clave li{ margin:0 !important; padding:0 !important; float:none !important; width:auto !important; }
+html body .txx-clave strong{ display:block; font:600 21px/1.2 var(--txx-display); color:var(--txx-ink); }
+html body .txx-clave span{ display:block; margin-top:3px; font-size:15px; line-height:1.3; color:var(--txx-muted); }
+html body .txx-acciones{ display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:14px; }
+html body .txx-acciones button, html body .txx-acciones a{ min-height:44px; padding:0; border:0; background:none; cursor:pointer; display:inline-flex; align-items:center; font:700 16px/1.2 var(--txx-sans); color:var(--txx-navy) !important; text-decoration:underline; text-underline-offset:3px; }
+html body.txx-ficha #descripcionFicha2 p{ text-align:left !important; font-size:17px !important; line-height:1.65 !important; max-width:78ch; }
+html body .txx-contacto{ display:grid; gap:10px; margin:0 0 18px; }
+html body a.txx-llamar, html body a.txx-wa{ display:flex !important; align-items:center; justify-content:center; gap:9px; min-height:48px; box-sizing:border-box; border-radius:4px; font:700 17px/1.2 var(--txx-sans) !important; text-decoration:none !important; }
+html body a.txx-llamar, html body a.txx-llamar:hover{ background:var(--txx-navy) !important; color:#fff !important; }
+/* Verde oscuro de WhatsApp: con el claro, el texto blanco no se lee */
+html body a.txx-wa, html body a.txx-wa:hover{ background:#0b7a4b !important; color:#fff !important; }
+html body a.txx-llamar i, html body a.txx-wa i{ font-size:20px; margin:0 !important; color:#fff !important; }
+html body .txx-barra{ display:none; }
+html body.txx-ficha #formMasInfo p.tlf, html body.txx-ficha #formMasInfo form + p{ display:none !important; }
+@media (min-width:1024px){
+  html body.txx-ficha #detalle #ficha{ grid-template-columns:minmax(0,1fr) 340px; gap:28px; }
+  html body.txx-ficha #detalle #ficha > .header{ grid-column:1 / -1; padding:26px 28px !important; }
+}
+@media (min-width:768px){
+  html body.txx-ficha #ficha .headerTitulo{ flex-direction:row; justify-content:space-between; align-items:flex-start; gap:30px; }
+  html body.txx-ficha #detalle #ficha .header .headerTitulo .headerRight .precio{ font-size:34px !important; white-space:nowrap; }
+  html body .txx-clave{ display:flex; flex-wrap:wrap; gap:16px 48px; }
+}
+@media (max-width:767px){
+  html body .txx-solo-pc{ display:none !important; }
+  html body.txx-ficha #detalle #ficha > .header{ padding:18px 10px 10px !important; }
+  html body .txx-barra{ display:grid; grid-template-columns:1fr 1fr; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:9990; padding:10px 20px calc(10px + env(safe-area-inset-bottom)); background:#fff; box-shadow:0 -4px 18px rgba(11,33,56,.16); }
+  html body.txx-ficha #whatsapp_chat{ display:none !important; }
+  html body.txx-ficha #toTop.flecha:not(#a#b){ bottom:82px !important; }
+  html body.txx-ficha footer{ padding-bottom:72px !important; }
+  html.txx-ventana .txx-barra{ visibility:hidden; }
+}
+/* ============================================ v1.5.0 — TARJETAS SENCILLAS, PORTADA Y ERROR */
+html body .txx-minis{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:24px; margin:0; }
+html body a.txx-mini{ display:flex !important; flex-direction:column; padding-bottom:18px; background:var(--txx-white); border-radius:4px; overflow:hidden; box-shadow:0 2px 10px rgba(11,33,56,.12); text-decoration:none !important; color:var(--txx-ink) !important; }
+html body a.txx-mini:hover strong{ text-decoration:underline; text-underline-offset:3px; }
+html body a.txx-mini img{ width:100%; height:auto; aspect-ratio:585/335; object-fit:cover; display:block; border-bottom:3px solid var(--txx-minio); margin:0 0 16px; }
+html body a.txx-mini > strong, html body a.txx-mini > span{ padding:0 18px; }
+html body a.txx-mini > strong{ font:600 19px/1.25 var(--txx-display); }
+html body a.txx-mini .txx-mini-precio{ margin-top:6px; font:700 22px/1.2 var(--txx-sans); color:var(--txx-minio); }
+html body a.txx-mini .txx-mini-tipo{ margin-top:8px; font-size:16px; line-height:1.4; color:var(--txx-muted); }
+html body a.txx-todo{ display:table; margin:26px auto 0; padding:14px 26px; border:1px solid var(--txx-navy); border-radius:4px; font:700 16px/1.2 var(--txx-sans); color:var(--txx-navy) !important; text-decoration:none; background:var(--txx-white); }
+html body a.txx-todo:hover{ background:#eaf1f8; }
+html body .txx-alquileres{ padding-bottom:50px; }
+html body .txx-alquileres .txx-minis{ min-height:300px; }
+html body #content .txx-error{ text-align:left !important; padding-bottom:50px; }
+html body #content .txx-error p{ max-width:62ch; margin:0 0 26px !important; text-align:left !important; font-size:18px; line-height:1.6; }
+html body #content .txx-error nav.txx-tipos{ margin-top:30px !important; }
+html body a[href^="tel:+34"]{ white-space:nowrap; }
+html body a.txx-wa i.fa.fa-whatsapp:not(#a):before{ color:#fff !important; font-size:21px !important; }
+html body a.txx-wa i.fa.fa-whatsapp:not(#a){ color:#fff !important; font-size:21px !important; line-height:1 !important; width:auto !important; height:auto !important; }
+html body #content #error404.txx-error{ padding:0 0 50px !important; }
+html body #content .txx-alquileres h2{ padding-left:0 !important; }
+html body.txx-ficha #detalle #ficha .groupTabs, html body.txx-ficha #detalle #ficha .sliderPropiedad, html body.txx-ficha #detalle #ficha .detallesFicha{ display:block; width:100% !important; max-width:100% !important; min-width:0 !important; margin-left:0 !important; margin-right:0 !important; box-sizing:border-box !important; }
+html body.txx-ficha #detalle #ficha .groupTabs{ overflow:hidden; }
+html body.txx-ficha #detalle #ficha .fotorama, html body.txx-ficha #detalle #ficha .fotorama__wrap{ max-width:100% !important; }
+@media (min-width:768px) and (max-width:1259px){ html body.txx-ficha #detalle{ padding:0 20px !important; } }
+html body.txx-ficha #detalle #ficha > .colIzq, html body.txx-ficha #detalle #ficha > .colDch{ display:block !important; max-width:100% !important; overflow:hidden; position:static !important; }

@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.4.1 — enero 2027
+ *  v1.5.0 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -865,6 +865,235 @@
   }
 
   /* ------------------------------------------------------------------
+     5i. WHATSAPP CON CONTEXTO
+     Inmoweb solo mandaba la dirección de la página.
+     ------------------------------------------------------------------ */
+  var TEL = '+34944838066', WA = '34607742247';
+  function referencia() {
+    var e = document.querySelector('#ficha .headerLeft p span');
+    return e ? e.textContent.trim() : '';
+  }
+  function urlWa() {
+    var g = idioma(), r = referencia(), u = location.origin + location.pathname;
+    var t = r ? { es: 'Hola, me interesa el inmueble con referencia ' + r + ': ', en: 'Hello, I am interested in property ' + r + ': ', eu: 'Kaixo, ' + r + ' erreferentziako higiezina interesatzen zait: ' }[g]
+      : { es: 'Hola, os escribo desde vuestra web: ', en: 'Hello, I am writing from your website: ', eu: 'Kaixo, zuen webgunetik idazten dizuet: ' }[g];
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t + u);
+  }
+  function whatsapp() {
+    var a = document.querySelector('#whatsapp_chat a');
+    if (a) a.setAttribute('href', urlWa());
+  }
+
+  /* ------------------------------------------------------------------
+     5j. FICHA: lo importante arriba, la descripción antes que la tabla
+     y una barra con Llamar y WhatsApp en el móvil
+     ------------------------------------------------------------------ */
+  function datosFicha() {
+    var d = {}, K = [['m2', /^(Sup\. Construida|Constructed area)/], ['util', /^(Sup\. Útil|Living area)/], ['hab', /^(Habitaciones|Bedrooms)/], ['ban', /^(Baños|Bathrooms)/], ['asc', /^(Ascensor|Lift|Elevator)/], ['pla', /^(Planta|Floor)$/]];
+    document.querySelectorAll('#ficha .detallesFicha li strong').forEach(function (s) {
+      var k = limpio(s.textContent), v = s.parentNode.textContent.replace(s.textContent, '').replace(/\s+/g, ' ').trim();
+      K.forEach(function (x) { if (x[1].test(k) && v && !d[x[0]]) d[x[0]] = v; });
+    });
+    return d;
+  }
+  function tituloFicha(t) {
+    var g = idioma(), m = t.match(g === 'en' ? /^(.+?) in ([^,]+?)(?:, (.+))?, for (sale|rent)$/ : /^(.+?) en ([^,]+?)(?:, (.+))?, (venta|alquiler)$/);
+    if (!m) return t;
+    var z = (m[3] || '').replace(/^Zona /, '').replace(/\/ /, ' / ');
+    var donde = !z ? m[2] : z === 'Centro' ? (g === 'en' ? 'central ' : 'el centro de ') + m[2] : z + ', ' + m[2];
+    return g === 'en' ? m[1].replace('Garage / Parking', 'Garage') + ' for ' + m[4] + ' in ' + donde : m[1].replace('Garaje / Parking', 'Garaje') + ' en ' + m[4] + ' en ' + donde;
+  }
+  function boton(clase, icono, texto, url) {
+    var a = crea('a', clase, '', url), i = crea('i', 'fa ' + icono);
+    i.setAttribute('aria-hidden', 'true'); a.appendChild(i); a.appendChild(document.createTextNode(' ' + texto));
+    if (/^https/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+    fijaEu(a);
+    return a;
+  }
+  function ficha() {
+    var f = document.getElementById('ficha'), cab = f && f.querySelector('.header'), h1 = f && f.querySelector('h1');
+    if (!cab || !h1) return;
+    var g = idioma(), d = datosFicha(), ori = limpio(h1.textContent), alq = /(alquiler|rent)$/.test(ori);
+    document.body.classList.add('txx-ficha');
+    // Titular y título como los busca la gente: «Piso en venta en Mamariga, Santurtzi»
+    if (g === 'eu') document.title = (aEuskera(ori) || ori) + ' | Txitxarra';
+    else {
+      var t = tituloFicha(ori);
+      h1.textContent = t;
+      document.title = t + (d.hab ? ', ' + d.hab + (g === 'en' ? ' bedroom' + (d.hab === '1' ? '' : 's') : d.hab === '1' ? ' habitación' : ' habitaciones') : '') + (d.m2 || d.util ? ', ' + (d.m2 || d.util) : '') + ' | Txitxarra';
+    }
+    var pr = f.querySelector('.headerRight .precio');
+    if (pr && pr.children.length === 0) pr.textContent = pr.textContent.replace(/^\s*(Precio|Price):\s*/, '').trim();
+    // Datos clave
+    var L = { es: { m2: 'construidos', util: 'útiles', hab: 'habitaciones', hab1: 'habitación', ban: 'baños', ban1: 'baño', asc: 'ascensor', pla: 'planta' }, en: { m2: 'built', util: 'usable', hab: 'bedrooms', hab1: 'bedroom', ban: 'bathrooms', ban1: 'bathroom', asc: 'lift', pla: 'floor' }, eu: { m2: 'eraikiak', util: 'erabilgarriak', hab: 'logela', hab1: 'logela', ban: 'bainugela', ban1: 'bainugela', asc: 'igogailua', pla: 'solairua' } }[g];
+    var ul = crea('ul', 'txx-clave'), si = { Sí: 'Bai', No: 'Ez' };
+    if (/^(bajo|ground floor|beheko solairua|behea)$/i.test((d.pla || '').trim())) d.pla = { es: 'Baja', en: 'Ground', eu: 'Behe' }[g] || d.pla;
+    if (g === 'es' && /^(Sí|No)$/.test(d.asc)) d.asc = d.asc === 'No' ? 'Sin' : 'Con';
+    ['m2', 'util', 'hab', 'ban', 'pla', 'asc'].forEach(function (k) {
+      if (!d[k]) return;
+      var li = crea('li'); li.appendChild(crea('strong', '', (g === 'eu' ? si[d[k]] || d[k] : d[k]).replace(' m²', '\u00a0m²')));
+      li.appendChild(crea('span', '', d[k] === '1' && L[k + '1'] ? L[k + '1'] : L[k])); ul.appendChild(li);
+    });
+    fijaEu(ul);
+    if (ul.children.length) cab.appendChild(ul);
+    // Acciones: se pulsan las de Inmoweb, que quedan ocultas
+    var ac = crea('div', 'txx-acciones'), T = { es: ['Calcular la hipoteca', 'Compartir', 'Imprimir', 'Ver como presentación'], en: ['Mortgage calculator', 'Share', 'Print', 'View as a slideshow'], eu: ['Kalkulatu hipoteka', 'Partekatu', 'Inprimatu', 'Ikusi aurkezpen gisa'] }[g];
+    var acc = function (clase, texto, fn) { var b = crea('button', clase, texto); b.type = 'button'; fijaEu(b); b.addEventListener('click', fn); ac.appendChild(b); };
+    var hip = document.getElementById('btnHipoteca'), imp = document.querySelector('#btnImprimir a'), pre = document.querySelector('.actionBar .presentation a');
+    if (hip && !alq) acc('', T[0], function (e) { e.stopPropagation(); hip.click(); });
+    if (navigator.share) acc('', T[1], function () { navigator.share({ title: document.title, url: location.origin + location.pathname }).catch(function () {}); });
+    if (imp) acc('txx-solo-pc', T[2], function () { window.print(); });
+    if (pre) { var a = crea('a', 'txx-solo-pc', T[3], pre.getAttribute('href')); a.target = '_blank'; a.rel = 'noopener'; fijaEu(a); ac.appendChild(a); }
+    if (ac.children.length) cab.appendChild(ac);
+    // Descripción: después de las fotos y sin los huecos de diez saltos de línea
+    var fotos = f.querySelector('.groupTabs'), de = document.getElementById('descripcionFicha2');
+    if (fotos && de) {
+      fotos.parentNode.insertBefore(de, fotos.nextSibling);
+      de.querySelectorAll('br').forEach(function (b) {
+        var n = 0, x = b.previousSibling;
+        while (x && (x.nodeName === 'BR' || (x.nodeType === 3 && !x.textContent.trim()))) { if (x.nodeName === 'BR') n++; x = x.previousSibling; }
+        if (n >= 2 || !x) b.remove();
+      });
+    }
+    // El visor de fotos se midió con el hueco antiguo
+    var mide = function () {
+      var a = f.querySelector('.fotorama'), b = a && a.querySelector('.fotorama__wrap');
+      if (b && Math.abs(a.clientWidth - b.clientWidth) > 2) window.dispatchEvent(new Event('resize'));
+    };
+    [400, 1500].forEach(function (ms) { setTimeout(mide, ms); });
+    window.addEventListener('load', function () { setTimeout(mide, 500); });
+    // Contacto: botones encima del formulario y barra fija en el móvil
+    var B = { es: ['Llamar', 'WhatsApp'], en: ['Call', 'WhatsApp'], eu: ['Deitu', 'WhatsApp'] }[g];
+    var par = function (clase) { var x = crea('div', clase); x.appendChild(boton('txx-llamar', 'fa-phone', clase === 'txx-barra' ? B[0] : '944 838 066', 'tel:' + TEL)); x.appendChild(boton('txx-wa', 'fa-whatsapp', B[1], urlWa())); return x; };
+    document.body.appendChild(par('txx-barra'));
+    var c = document.querySelector('#formMasInfo #contenido') || document.getElementById('formMasInfo');
+    if (c) {
+      var h3 = c.querySelector('h3'), p = c.querySelector('p'), X = { es: ['¿Te interesa?', 'También puedes dejarnos tus datos y te llamamos.', 'Quiero más información del inmueble '], en: ['Interested?', 'You can also leave us your details and we will call you.', 'I would like more information about property '], eu: ['Interesatzen zaizu?', 'Zure datuak ere utz diezazkigukezu, eta deituko dizugu.', 'Informazio gehiago nahi dut higiezin honi buruz: '] }[g];
+      if (h3) { h3.textContent = X[0]; fijaEu(h3); h3.parentNode.insertBefore(par('txx-contacto'), h3.nextSibling); }
+      if (p && p.parentNode === c) { p.textContent = X[1]; fijaEu(p); }
+      var co = c.querySelector('textarea[name="comment"]');
+      if (co && !co.value && referencia()) co.value = X[2] + referencia() + '.';
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     5k. TARJETAS SENCILLAS, para la portada y la página de error.
+     Salen de los listados de la propia web: siempre están al día.
+     ------------------------------------------------------------------ */
+  function tarjetas(url, n, caja, fin) {
+    fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      var g = idioma(), d = new DOMParser().parseFromString(h, 'text/html'), l = [].slice.call(d.querySelectorAll('.venta[data-url], .alquiler[data-url]')).slice(0, n);
+      l.forEach(function (c) {
+        var a = crea('a', 'txx-mini', '', new URL(c.getAttribute('data-url'), location.origin).pathname);
+        var im = c.querySelector('figure img'), z = limpio((c.querySelector('h3') || {}).textContent), ti = limpio((c.querySelector('h4') || {}).textContent), p = limpio((c.querySelector('.precio .actual') || {}).textContent), m = limpio((c.querySelector('.supConstruida') || {}).textContent).replace(/^.*:\s*/, '');
+        var t = ti.replace('Garaje / Parking', 'Garaje');
+        if (g === 'eu') { z = EU[z] || z; ti = aEuskera(ti) || ti; t = ti; p = p.replace('/mes', '/hil'); }
+        if (im) { var i = crea('img'); i.loading = 'lazy'; i.width = 585; i.height = 335; i.alt = t + ', ' + z; i.src = im.getAttribute('src'); a.appendChild(i); }
+        a.appendChild(crea('strong', '', z)); a.appendChild(crea('span', 'txx-mini-precio', p)); a.appendChild(crea('span', 'txx-mini-tipo', t + (m ? ', ' + m.replace(' m²', '\u00a0m²') : '')));
+        fijaEu(a); caja.appendChild(a);
+      });
+      if (fin) fin(l.length);
+    }).catch(function () { if (fin) fin(0); });
+  }
+  function enlaceTodo(texto, url) { var a = crea('a', 'txx-todo', texto, url); fijaEu(a); return a; }
+
+  function portada() {
+    if (document.body.id !== 'home') return;
+    var v = document.querySelector('article.offers.tipo_1'), h = v && v.querySelector('h2');
+    if (!h) return;
+    var g = idioma();
+    var soloPisos = [].every.call(v.querySelectorAll('.venta h4'), function (x) { return /^(Piso en|Flat in) Santurtzi$/.test(limpio(x.textContent)); });
+    var T = { es: [soloPisos ? 'Pisos en venta en Santurtzi' : 'En venta en Santurtzi', 'Ver todo en venta', 'Pisos y locales en alquiler en Santurtzi', 'Ver todo en alquiler'], en: [soloPisos ? 'Flats for sale in Santurtzi' : 'For sale in Santurtzi', 'See everything for sale', 'Flats and premises for rent in Santurtzi', 'See everything for rent'], eu: [soloPisos ? 'Santurtziko pisuak salgai' : 'Salgai Santurtzin', 'Ikusi salgai dagoen guztia', 'Santurtziko pisuak eta lokalak alokairuan', 'Ikusi alokairuan dagoen guztia'] }[g];
+    h.textContent = T[0]; fijaEu(h);
+    v.appendChild(enlaceTodo(T[1], TODO[g][1]));
+    if (document.querySelector('article.offers.tipo_2')) return;
+    var s = crea('article', 'txx-alquileres'), h2 = crea('h2', '', T[2]), caja = crea('div', 'txx-minis');
+    fijaEu(h2); s.appendChild(h2); s.appendChild(caja); s.appendChild(enlaceTodo(T[3], TODO[g][2]));
+    v.parentNode.insertBefore(s, v.nextSibling);
+    var ya = false, ve = function () { if (ya) return; ya = true; tarjetas(TODO[g][2], 4, caja, function (n) { if (!n) s.classList.add('txx-oculta'); }); };
+    if (!('IntersectionObserver' in window)) return ve();
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); ve(); } }, { rootMargin: '900px' });
+    io.observe(s);
+  }
+
+  /* ------------------------------------------------------------------
+     5l. PÁGINA DE ERROR: si el anuncio ya no está, otros parecidos
+     ------------------------------------------------------------------ */
+  function error404(cat) {
+    var e = document.getElementById('error404');
+    if (!e) return;
+    var g = idioma(), r = location.pathname, tipo = /\/(piso|flat|apartment)/.test(r) ? '24' : /\/(local|commercial)/.test(r) ? '10' : /\/(garaje|garage)/.test(r) ? '11' : /\/(trastero|storage)/.test(r) ? '12' : '';
+    var anuncio = tipo && /-(es|gb)\d+\.html$/.test(r);
+    var T = { es: ['Este inmueble ya no está disponible', 'Puede que ya se haya vendido o alquilado. Mira estos otros o llámanos al 944\u00a0838\u00a0066 y te ayudamos a buscar.', 'No encontramos esta página', 'Puede que la dirección tenga un error o que la página ya no exista. Desde aquí puedes seguir buscando.', 'Otros inmuebles'],
+      en: ['This property is no longer available', 'It may already have been sold or let. Have a look at these, or call us on 944\u00a0838\u00a0066 and we will help you find one.', 'We cannot find this page', 'There may be a mistake in the address, or the page may no longer exist. You can carry on searching from here.', 'Other properties'],
+      eu: ['Higiezin hau jada ez dago eskuragarri', 'Baliteke salduta edo alokatuta egotea. Begiratu beste hauek, edo deitu 944\u00a0838\u00a0066 telefonora eta bilatzen lagunduko dizugu.', 'Ez dugu orri hau aurkitu', 'Baliteke helbidea gaizki idatzita egotea edo orria jada ez egotea. Hemendik bilatzen jarrai dezakezu.', 'Beste higiezin batzuk'] }[g];
+    var t = cat[1].concat(cat[2]).filter(function (x) { return x.tipo === tipo; })[0], url = t ? t.url : TODO[g][1];
+    // Misma zona, si hay algo en ella
+    if (t) t.zonas.forEach(function (z) { var m = z.url.match(/-zona-(.+)\.html$/); if (m && r.indexOf('zona-' + m[1]) > 0) url = z.url; });
+    e.textContent = ''; e.className = 'txx-error';
+    var h = crea('h1', 'txx-h1', T[anuncio ? 0 : 2]), p = crea('p', '', T[anuncio ? 1 : 3]), caja = crea('div', 'txx-minis'), nav = crea('nav', 'txx-tipos');
+    e.appendChild(h); e.appendChild(p); e.appendChild(caja);
+    nav.setAttribute('aria-label', T[4]);
+    [1, 2].forEach(function (o) { cat[o].forEach(function (x) { nav.appendChild(crea('a', '', x.nombre + ' ' + { es: ['en venta', 'en alquiler'], en: ['for sale', 'for rent'], eu: ['salgai', 'alokairuan'] }[g][o - 1], x.url)); }); });
+    e.appendChild(nav); fijaEu(h); fijaEu(p); fijaEu(nav);
+    document.title = T[anuncio ? 0 : 2] + ' | Inmobiliaria Txitxarra';
+    var completa = function (n) { if (n < 3 && t && url !== t.url) tarjetas(t.url, 4, caja, function () { var v = {}; [].slice.call(caja.children).forEach(function (a, i) { var u = a.getAttribute('href'); if (v[u] || Object.keys(v).length > 3) a.remove(); v[u] = 1; }); }); };
+    tarjetas(url, 4, caja, completa);
+  }
+
+  /* ------------------------------------------------------------------
+     5m. FILTROS: fuera los que aquí no sirven (amarre, piscina, domótica…)
+     Siguen en el formulario con su valor por defecto. Si uno viene
+     elegido en la dirección, se ve.
+     ------------------------------------------------------------------ */
+  var SOBRAN = ['amarre', 'domotica', 'tour', 'de_banco', 'aa', 'mascota', 't_fotos', 't_precio', 't_piscina', 'piscina', 'fecha_alta', 'id_tag[]', 'tipos_obra', 'primera_linea', 'vistas', 'tipo_calefaccion'];
+  function filtros() {
+    var m = location.pathname.match(RUTA), sinHab = m && /^1[012]$/.test(m[1]);
+    document.querySelectorAll('#frmFilter, #buscadorAvanzado').forEach(function (f) {
+      var quita = SOBRAN.concat(sinHab && f.id === 'frmFilter' ? ['bed[]', 'bath[]'] : []);
+      quita.forEach(function (n) {
+        var l = [].slice.call(f.querySelectorAll('[name="' + n + '"]')).filter(function (i) { return i.type !== 'hidden'; });
+        if (l.some(function (i) { return i.value && (i.type === 'checkbox' || i.type === 'radio' ? i.checked : true); })) return;
+        l.forEach(function (i) {
+          var c = i.closest('span, li') || i.closest('.line') || i.parentElement;
+          if (c.querySelectorAll('input:not([type="hidden"]), select').length > 1 && i.type !== 'radio') c = i.parentElement;
+          c.classList.add('txx-oculta');
+        });
+      });
+      f.querySelectorAll('.line, fieldset').forEach(function (l) {
+        var c = [].slice.call(l.querySelectorAll('input:not([type="hidden"]), select'));
+        if (c.length && c.every(function (i) { return i.closest('.txx-oculta'); })) l.classList.add('txx-oculta');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     5n. MEDICIÓN: qué inmueble genera cada contacto
+     Solo si la persona ha aceptado las cookies analíticas: sin eso, gtag
+     no existe. Las llamadas y el WhatsApp ya se cuentan desde el panel.
+     ------------------------------------------------------------------ */
+  function medicion() {
+    var puesto = false, r = referencia();
+    window.addEventListener('click', function () {
+      if (puesto || !r || typeof window.gtag !== 'function') return;
+      puesto = true; window.gtag('set', { inmueble: r });
+    }, true);
+    document.querySelectorAll('#frmPropertyContact, #frmContact, #frmCaptacion').forEach(function (f) {
+      var ok = f.querySelector('.messages .ok'), hecho = false;
+      if (!ok) return;
+      var mira = function () {
+        if (hecho || !ok.textContent.trim() || getComputedStyle(ok).display === 'none' || typeof window.gtag !== 'function') return;
+        hecho = true;
+        var q = { formulario: f.id === 'frmPropertyContact' ? 'ficha' : f.id === 'frmCaptacion' ? 'vender_largo' : document.body.classList.contains('txx-vender') ? 'vender' : 'contacto' };
+        if (r) q.inmueble = r;
+        window.gtag('event', 'envio_formulario', q);
+      };
+      new MutationObserver(mira).observe(ok, { childList: true, characterData: true, subtree: true, attributes: true });
+      setTimeout(mira, 2500);
+    });
+  }
+
+  /* ------------------------------------------------------------------
      6. AVISO DE COOKIES — botón "Rechazar todo"
      $.gdprcookie lee las etiquetas de los <li> de
      #wxp_cookie_warning_data div.content ul (el último ul).
@@ -897,7 +1126,14 @@
     try { vender(); }     catch (e) { console.warn('[txx] vender', e); }
     try { titulares(); }  catch (e) { console.warn('[txx] titulares', e); }
     try { pulsables(); }  catch (e) { console.warn('[txx] pulsables', e); }
-    try { var cat = catalogo(); zonas(cat); listados(cat); } catch (e) { console.warn('[txx] zonas', e); }
+    var cat = { 1: [], 2: [] };
+    try { cat = catalogo(); zonas(cat); listados(cat); } catch (e) { console.warn('[txx] zonas', e); }
+    try { ficha(); }      catch (e) { console.warn('[txx] ficha', e); }
+    try { whatsapp(); }   catch (e) { console.warn('[txx] whatsapp', e); }
+    try { portada(); }    catch (e) { console.warn('[txx] portada', e); }
+    try { error404(cat); } catch (e) { console.warn('[txx] error404', e); }
+    try { filtros(); }    catch (e) { console.warn('[txx] filtros', e); }
+    try { medicion(); }   catch (e) { console.warn('[txx] medicion', e); }
     try { nombres(); }    catch (e) { console.warn('[txx] nombres', e); }
     try { sinTraducir(); } catch (e) { console.warn('[txx] sinTraducir', e); }
     try { idiomas(); }    catch (e) { console.warn('[txx] idiomas', e); }
