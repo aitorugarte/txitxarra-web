@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.2.1 — enero 2027
+ *  v1.2.2 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -596,11 +596,12 @@
   var SON = { 'Pisos': 'Pisuak', 'Trasteros': 'Trastelekuak', 'Locales comerciales': 'Lokalak', 'Garajes / Parkings': 'Garajeak', 'Piso': 'Pisua', 'Trastero': 'Trastelekua', 'Local comercial': 'Lokala', 'Garaje / Parking': 'Garajea' };
   var EN_INGLES = /^\/gb(\/|$)/.test(location.pathname);
   // Al pasar de euskera a inglés, Google seguía traduciendo: se olvida su elección
-  if (EN_INGLES && !/googtrans/.test(location.hash) && /googtrans=/.test(document.cookie)) {
+  function olvida() {
     ['', '; domain=' + location.hostname, '; domain=.' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
       document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
     });
   }
+  if (EN_INGLES && !/googtrans/.test(location.hash) && /googtrans=/.test(document.cookie)) olvida();
   function enEuskera() {
     return !EN_INGLES && (/googtrans\([a-z]+\|eu\)/.test(decodeURIComponent(location.hash)) || /googtrans=\/[a-z]+\/eu/.test(decodeURIComponent(document.cookie)));
   }
@@ -634,7 +635,7 @@
     var fija = function (e) { if (eu) { e.setAttribute('translate', 'no'); e.classList.add('notranslate'); e.setAttribute('lang', 'eu'); } };
     var nodo = function (n) {
       var p = n.parentElement;
-      if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.getAttribute('lang') === 'eu') return;
+      if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.getAttribute('lang') === 'eu' || (eu && p.closest('#idiomas'))) return;
       var t = n.textContent.replace(/\s+/g, ' ').trim(), v = t && tr(t);
       if (!v) { if (eu && YA[t] && p.children.length === 0) fija(p); return; }
       var nuevo = n.textContent.replace(/^(\s*)[\s\S]*?(\s*)$/, '$1') + v + (/\s$/.test(n.textContent) ? ' ' : '');
@@ -658,11 +659,33 @@
       var conTexto = [].filter.call(ps, function (x) { return x.textContent.trim() && !x.querySelector('img'); });
       if (conTexto.length === 3) conTexto.forEach(function (x, i) { x.textContent = tx[i]; fija(x); });
     }
+    // El menú de idiomas: Google leía «es» como el verbo y no había forma de volver al castellano
+    var li = eu && document.getElementById('idiomas');
+    if (li) {
+      li.querySelectorAll('a').forEach(function (a) {
+        if (!/googtrans/.test(a.getAttribute('href') || '')) return;
+        a.setAttribute('href', location.pathname + location.search);
+        a.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation(); olvida();
+          location.hash = ''; setTimeout(function () { location.href = location.pathname + location.search.replace(/[?&]glan=[^&]*/, ''); location.reload(); }, 50);
+        }, true);
+      });
+      var w0 = document.createTreeWalker(li, NodeFilter.SHOW_TEXT), nn, todos = [], IDI = { es: 'eu', eu: 'es', gb: 'en', 'Español': 'Euskara', 'Euskera': 'Gaztelania', 'English': 'Ingelesa' };
+      while ((nn = w0.nextNode())) todos.push(nn);
+      todos.forEach(function (x) { var k = x.textContent.trim(); if (IDI[k]) x.textContent = x.textContent.replace(k, IDI[k]); });
+      fija(li);
+    }
     pasa(document.body);
+    document.querySelectorAll('.globalSelector[aria-label], input[aria-label], select[aria-label]').forEach(fija);
     var h = { '/': 'Higiezinen agentzia Santurtzin | Txitxarra', '/contact/': 'Kontaktua | Txitxarra, Santurtzi', '/aboutus/': 'Enpresa | Txitxarra, Santurtzi' }[location.pathname];
     if (document.body.classList.contains('txx-vender')) h = eu ? 'Saldu edo alokatu nahi duzu? | Txitxarra, Santurtzi' : 'Selling or letting? | Txitxarra, Santurtzi';
     else if (!eu) h = null;
-    if (h) document.title = h;
+    if (eu && !h) h = aEuskera(document.title.trim()) || document.title;
+    if (h) {
+      document.title = h;
+      var ti = document.querySelector('title'), veces = 0;
+      if (eu && ti) { fija(ti); new MutationObserver(function () { if (document.title !== h && veces++ < 5) document.title = h; }).observe(ti, { childList: true, characterData: true, subtree: true }); }
+    }
     new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, pasa); }); }).observe(document.body, { childList: true, subtree: true });
   }
 
