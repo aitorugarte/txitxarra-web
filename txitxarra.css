@@ -1677,3 +1677,9 @@ html.txx-espera body #content{ visibility:hidden; }
 /* Hueco del visor de fotos antes de que arranque: 4:3, y la tira de miniaturas en pantallas anchas */
 html body #ficha .fotorama:not(:has(.fotorama__wrap)){ display:block !important; aspect-ratio:4/3; overflow:hidden; }
 @media (min-width:768px){ html body #ficha .fotorama:not(:has(.fotorama__wrap)){ margin-bottom:104px !important; } }
+/* ============================================ v1.5.3 — FOTO DE PORTADA LIGERA */
+/* Inmoweb recomprime lo que se sube (462 KB). En su panel está la misma foto difuminada, que pesa
+   poco, y aquí se pone la nítida. Solo vale para ese archivo: si se sube otra foto en el panel
+   de Inmoweb, se ve la nueva sin tocar nada aquí. */
+html body #slideshow img[src*="6B38E395C1017"]{ content:url(puerto-1920.webp); }
+@media (max-width:767px){ html body #slideshow img[src*="6B38E395C1017"]{ content:url(puerto-960.webp); } }
