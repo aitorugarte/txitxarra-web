@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.2.2 — enero 2027
+ *  v1.2.3 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -664,10 +664,13 @@
     if (li) {
       li.querySelectorAll('a').forEach(function (a) {
         if (!/googtrans/.test(a.getAttribute('href') || '')) return;
-        a.setAttribute('href', location.pathname + location.search);
+        a.setAttribute('href', location.pathname);
         a.addEventListener('click', function (e) {
           e.preventDefault(); e.stopPropagation(); olvida();
-          location.hash = ''; setTimeout(function () { location.href = location.pathname + location.search.replace(/[?&]glan=[^&]*/, ''); location.reload(); }, 50);
+          // Sin «glan» en la dirección: con él, Google traduce la página al gallego
+          var s = location.search.replace(/([?&])glan=[^&]*&?/, '$1').replace(/[?&]$/, '');
+          history.replaceState(null, '', location.pathname + s);
+          location.reload();
         }, true);
       });
       var w0 = document.createTreeWalker(li, NodeFilter.SHOW_TEXT), nn, todos = [], IDI = { es: 'eu', eu: 'es', gb: 'en', 'Español': 'Euskara', 'Euskera': 'Gaztelania', 'English': 'Ingelesa' };
