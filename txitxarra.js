@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.3.0 — enero 2027
+ *  v1.3.1 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -847,6 +847,9 @@
     if (!limpia) return;
     // Titular, título y descripción con lo que la gente busca
     var ori = h1.textContent.replace(/\s+/g, ' ').trim(), t = ori, todo = tipo === '0';
+    // Inmoweb dice «Pisos en venta en Zona Mamariga», sin el municipio
+    if (m && m[4] && m[3] === '03534' && !/Santurtzi/.test(ori)) ori += ' (Santurtzi)';
+    t = ori;
     if (todo) t = {
       es: { 1: 'Pisos, locales y garajes en venta en Santurtzi', 2: 'Pisos y locales en alquiler en Santurtzi' },
       en: { 1: 'Flats, premises and garages for sale in Santurtzi', 2: 'Flats and premises for rent in Santurtzi' },
