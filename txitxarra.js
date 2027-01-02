@@ -2,7 +2,7 @@
  *  txitxarra.js — imágenes, accesibilidad, datos estructurados y cookies
  *  Carga:  <script src=".../txitxarra.js?v=1"></script>   (SIN defer)
  *  No fija cookies. No depende de jQuery.
- *  v1.3.1 — enero 2027
+ *  v1.4.0 — enero 2027
  * ========================================================================== */
 
 (function () {
@@ -540,6 +540,7 @@
      Inmoweb deja en castellano.
      ------------------------------------------------------------------ */
   var EU = {
+    'Inmobiliaria en Santurtzi, con más de 30 años de experiencia': 'Higiezinen agentzia Santurtzin, 30 urte baino gehiagoko esperientziarekin', 'Vendemos y alquilamos pisos, locales, garajes y trasteros en Santurtzi.': 'Santurtziko pisuak, lokalak, garajeak eta trastelekuak saldu eta alokatzen ditugu.', 'Conocemos bien el mercado del municipio. Trabajamos con rigor y cuidamos el trato: cada cliente necesita una cosa, y nos adaptamos a ella.': 'Ondo ezagutzen dugu herriko merkatua. Zorroztasunez egiten dugu lan, eta tratua zaintzen dugu: bezero bakoitzak bere beharrak ditu, eta horietara egokitzen gara.', 'En qué te ayudamos': 'Zertan lagunduko dizugun', 'Locales en venta': 'Lokalak salgai', 'Garajes en venta': 'Garajeak salgai', 'Trasteros en venta': 'Trastelekuak salgai', 'Locales en alquiler': 'Lokalak alokairuan', 'Vender o poner en alquiler': 'Saldu edo alokairuan jarri', 'Déjanos tus datos y te llamamos.': 'Utzi zure datuak eta deituko dizugu.', 'Rellenar el formulario': 'Bete galdetegia', 'Ven a vernos': 'Etorri bulegora', 'Dirección': 'Helbidea', 'Horario': 'Ordutegia', 'De lunes a viernes, de 9:30 a 13:30 y de 17:00 a 20:00': 'Astelehenetik ostiralera, 9:30etik 13:30era eta 17:00etatik 20:00etara', 'Correo': 'Posta',
     'Inmobiliaria Txitxarra': 'Inmobiliaria Txitxarra', 'Ir al contenido': 'Joan edukira', 'Inicio': 'Hasiera', 'Comprar': 'Erosi', 'Alquilar': 'Alokatu', 'Vender': 'Saldu',
     '¿Vendes o alquilas?': 'Saldu edo alokatu nahi duzu?', '¿Vendes o Alquilas?': 'Saldu edo alokatu nahi duzu?', 'La empresa': 'Enpresa', 'Contacto': 'Kontaktua', 'Buscador': 'Bilatzailea',
     'Español': 'Gaztelania', 'English': 'Ingelesa', 'Euskera': 'Euskara',
