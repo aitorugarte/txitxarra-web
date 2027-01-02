@@ -1666,3 +1666,8 @@ html body.txx-ficha #detalle #ficha .groupTabs{ overflow:hidden; }
 html body.txx-ficha #detalle #ficha .fotorama, html body.txx-ficha #detalle #ficha .fotorama__wrap{ max-width:100% !important; }
 @media (min-width:768px) and (max-width:1259px){ html body.txx-ficha #detalle{ padding:0 20px !important; } }
 html body.txx-ficha #detalle #ficha > .colIzq, html body.txx-ficha #detalle #ficha > .colDch{ display:block !important; max-width:100% !important; overflow:hidden; position:static !important; }
+/* ============================================ v1.5.1 — MÓVIL: el logo acompaña al menú cuando este se queda fijo */
+@media (max-width:767px){
+  html body header:has(#navegacion.fixed) #logo{ position:fixed !important; top:0 !important; }
+  html.translated-ltr body header:has(#navegacion.fixed) #logo{ top:39px !important; }
+}
